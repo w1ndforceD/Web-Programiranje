@@ -14,3 +14,12 @@
 4. git branch -M main
 5. git remote add origin https://github.com/w1ndforceD/Web-Programiranje.git
 6. git push -u origin main
+
+- Za skidanje
+1. git clone https://github.com/w1ndforceD/Web-Programiranje.git
+2. cd repozitorijum
+3) opciono: code .
+
+- Za everyday work
+1. git pull
+2. git status
