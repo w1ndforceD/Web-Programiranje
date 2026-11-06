@@ -6,3 +6,11 @@
 
 
 - Instalirao sam swagger video sam na net
+
+# Mini git komande za konzolu:
+1. git init
+2. git add .
+3. git commit -m "blabla"
+4. git branch -M main
+5. git remote add origin https://github.com/w1ndforceD/Web-Programiranje.git
+6. git push -u origin main
