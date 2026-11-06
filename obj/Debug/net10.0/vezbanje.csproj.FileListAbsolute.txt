@@ -16,6 +16,7 @@ D:\faks\5 semestar\web\vezbanje\obj\Debug\net10.0\vezbanje.AssemblyInfo.cs
 D:\faks\5 semestar\web\vezbanje\obj\Debug\net10.0\vezbanje.csproj.CoreCompileInputs.cache
 D:\faks\5 semestar\web\vezbanje\obj\Debug\net10.0\vezbanje.MvcApplicationPartsAssemblyInfo.cs
 D:\faks\5 semestar\web\vezbanje\obj\Debug\net10.0\vezbanje.MvcApplicationPartsAssemblyInfo.cache
+D:\faks\5 semestar\web\vezbanje\obj\Debug\net10.0\vezbanje.sourcelink.json
 D:\faks\5 semestar\web\vezbanje\obj\Debug\net10.0\rjimswa.dswa.cache.json
 D:\faks\5 semestar\web\vezbanje\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 D:\faks\5 semestar\web\vezbanje\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json

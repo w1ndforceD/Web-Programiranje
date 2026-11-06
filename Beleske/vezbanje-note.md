@@ -3,6 +3,16 @@
 
 1. "dotnet create webapi/app" - (Mozemo da stavimo -o pa posle o cemo da imenujemo folder)
 2. "dotnet watch run" - (Da upalimo)
+3. [?] dotnet dev-certs https --trust– instaliranje lokalnog sertifikata za https protokol (za korišćenje SSL) , ovo nisam nikad probar
+
+# Neke druge komande
+1) dotnet publish, ovo kreira publish folder gde su izvrsne dadoteke 
+  - > dotnet clean
+
+
+
+
+
 
 
 - Instalirao sam swagger video sam na net
