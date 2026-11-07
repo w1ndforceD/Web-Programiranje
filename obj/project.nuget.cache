@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "E0ogRq+t3WY=",
+  "dgSpecHash": "Xo32jlMrgvQ=",
   "success": true,
-  "projectFilePath": "D:\\faks\\5 semestar\\web\\vezbanje\\vezbanje.csproj",
+  "projectFilePath": "D:\\Dimitrije\\Fakultet\\5th_sem\\web\\Web-Programiranje\\vezbanje.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Mita\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.12\\microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
-    "C:\\Users\\Mita\\.nuget\\packages\\microsoft.openapi\\2.12.0\\microsoft.openapi.2.12.0.nupkg.sha512"
+    "C:\\Users\\Dimitrije\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.12\\microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
+    "C:\\Users\\Dimitrije\\.nuget\\packages\\microsoft.openapi\\2.12.0\\microsoft.openapi.2.12.0.nupkg.sha512"
   ],
   "logs": []
 }

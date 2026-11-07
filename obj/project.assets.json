@@ -83,23 +83,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Mita\\.nuget\\packages\\": {},
+    "C:\\Users\\Dimitrije\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\faks\\5 semestar\\web\\vezbanje\\vezbanje.csproj",
+      "projectUniqueName": "D:\\Dimitrije\\Fakultet\\5th_sem\\web\\Web-Programiranje\\vezbanje.csproj",
       "projectName": "vezbanje",
-      "projectPath": "D:\\faks\\5 semestar\\web\\vezbanje\\vezbanje.csproj",
-      "packagesPath": "C:\\Users\\Mita\\.nuget\\packages\\",
-      "outputPath": "D:\\faks\\5 semestar\\web\\vezbanje\\obj\\",
+      "projectPath": "D:\\Dimitrije\\Fakultet\\5th_sem\\web\\Web-Programiranje\\vezbanje.csproj",
+      "packagesPath": "C:\\Users\\Dimitrije\\.nuget\\packages\\",
+      "outputPath": "D:\\Dimitrije\\Fakultet\\5th_sem\\web\\Web-Programiranje\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Mita\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Dimitrije\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
