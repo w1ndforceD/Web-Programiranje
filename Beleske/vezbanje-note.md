@@ -10,12 +10,6 @@
   - > dotnet clean
 
 
-
-
-
-
-
-
 - Instalirao sam swagger video sam na net
 
 # Mini git komande za konzolu:
