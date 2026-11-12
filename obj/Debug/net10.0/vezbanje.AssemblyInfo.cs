@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("vezbanje")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+39d0a283ac922575575e03d1f8c03752f7f8a805")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+84a8cd8d01d618a19cc4bcd53dfa8f94b386211f")]
 [assembly: System.Reflection.AssemblyProductAttribute("vezbanje")]
 [assembly: System.Reflection.AssemblyTitleAttribute("vezbanje")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
