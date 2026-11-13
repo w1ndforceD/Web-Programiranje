@@ -1,4 +1,4 @@
-namespace Models;
+namespace StudentController.Models;
 
 public class StudentControlers
 {
