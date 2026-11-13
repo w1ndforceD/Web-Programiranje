@@ -32,7 +32,7 @@
 
 # Zadaci
 
-1. „Evidencija Studenata” [AI]
+1) „Evidencija Studenata” [AI] 
 
 Opis zadatka:
 
@@ -46,6 +46,8 @@ Svaki student ima sledeće podatke:
 - Prezime (tekst)
 - Prosek (decimalni broj, npr. 8.75)
 
+
+### MINI template koristan kinda ###
 1. Korak dodamo pakete
 dotnet add package Microsoft.EntityFrameworkCore.Sqlite --version 10.0.14
 dotnet add package Microsoft.EntityFrameworkCore.Design --version 10.0.14
@@ -113,3 +115,11 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
   app.MapControllers();
 ```
 
+6. Korak kreiranje SQLite baze preko migracije, EF Core vidi Student.cs i StudentContext.cs i kreira sta treba
+
+- Pravimo migraiju (Nacrt tabele) 
+**"dotnet ef migrations add V1"**, ovo pravi folder Migrations i u njemu C# fajl koji opisuje tabelu Studenti, a V1 je samo naziv. 
+# Ako zelimo da izbrisemo ef migrations remove , ili dotnet ef migrations remove isk nisam probao il jedno il drugo radi
+
+- Primenimo migraciju (pravi bazu na disku)
+**"dotnet ef database update"** , ovo radi da EF stavara fajl Studenti.db a unutar njega tabelu Studenti.
