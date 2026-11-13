@@ -1,6 +1,27 @@
-@vezbanje_HostAddress = http://localhost:5000
+@vezbanje_HostAddress = https://localhost:7000
 
-GET {{vezbanje_HostAddress}}/weatherforecast/
-Accept: application/json
+### 1. Dodaj studenta (POST)
+POST {{vezbanje_HostAddress}}/Student/DodajStudenta
+Content-Type: application/json
+
+{
+  "brojIndeksa": 18520,
+  "ime": "Petar",
+  "prezime": "Petrovic",
+  "prosek": 8.75
+}
 
 ###
+
+### 2. Preuzmi sve studente (GET)
+GET {{vezbanje_HostAddress}}/Student/PreuzmiStudente
+
+###
+
+### 3. Pretrazi po proseku (GET sa filterom)
+GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/8.5
+
+###
+
+### 4. Test nerealnog proseka (treba da vrati grešku)
+GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/5.0
