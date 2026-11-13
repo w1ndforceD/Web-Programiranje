@@ -60,3 +60,56 @@ global using System.ComponentModel.DataAnnotations; // ovo je da mozemo da koris
 global using System.ComponentModel.DataAnnotations.Schema;// ovo je za [NotMapped] (racunamo neke vrednosti koje ne idu u bazu ostaju lokalno npr prosecna ocena)
 global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON ne upadne u beskonacnu petlju)
 ```
+
+3. Korak napravimo Folder Models i klasu Student.cs
+- dodamo potrebne atribute, i koristimo [Key] za kljuc tabele ID u ovom slucaju i prefix required za atribute koje korisnik mora da unese
+- Bitno za using 
+```C++ 
+  namespace vezbanje.Models; // vezbanje je ime projekta!!! .Models folder tako isto i za Controlers
+```
+
+4. Korak pravimo StudentContext.cs (DbContext.cs) u Models folderu (Povezivanje sa bazom)
+- Pravimo samu klasu i da nasa klasa nasledjuje [: DbContext], da bi povuko odatke
+- pravimo DbSet, da bi napravili tabelu u bazi ( u bazi napravi tabelu koja se zove studenti, gde je svaki red jedan Student).
+     **kolone**
+*red* [ ][ ][ ]
+
+```C++
+  DbSet<Student> Studenti { get; set; }
+```
+
+5. Korak povezivanje baze u appsettings.json i Program.cs
+- Sad prebacimo se na appsettigns.json i dodamo connection string evo sta treba da dopisemo ispod AllowedHosts (mora se doda zarez btw):
+```JSON
+  ,
+  "ConnectionStrings": {
+    "StudentCS": "Data Soucre=Student.db" // ovo znaci "Sve podatke cuvaj u lokalnom fajlu Student.db"
+  }
+```
+- Sad se prebacujemo u Program.cs, i brisemo onaj weather template, ostavljamo AddOpenApi();, i dodajemo:
+```C++
+  // ovo govori .NETu da on treba da aktivira podrsku za kontrolne fajlove u Controllers folderu
+  builder.Services.AddControllers().AddXmlDataContractSerializerFormatters();
+
+  //povezujemo StudentContext.cs sa SqLite bazom preko connection stringa 
+  builder.Services.AddDbContext<StudentContext> 
+  (options =>{
+      options.UseSqlite(builder.Configuration.GetConnectionString("StudentCS"));
+      //Povezuje se na SQLite koristeci connection string iz appsettings.json-a "StudentiCS"
+  });
+
+
+  var app = builder.Build();
+
+  //Pipline podasavanja da se promeni okruzenje 
+  if (app.Environment.IsDevelopment()) //dok sam u development mogu da vidim dokumentaciju u suprotno kada je u production modu onda se ono iskljucuje iz bezbednosnih razloga (na net necu da mi vide recimo spisak svih ruta)
+  {
+      app.MapOpenApi();// generise specifikaciju za API to mi omogucava da vidim listu svih ruta, modale i da ih testiram
+  }
+
+  app.UseHttpsRedirection();// da mi koristio preusmeravananje na sifrovan i sertifikovan protokol https jer necu http
+
+  // mapiramo rude iz nasih kontrolera
+  app.MapControllers();
+```
+

@@ -1,4 +1,4 @@
-namespace StudentController.Models;
+namespace vezbanje.Controllers;
 
 public class StudentControlers
 {

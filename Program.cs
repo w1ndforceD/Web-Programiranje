@@ -1,12 +1,20 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(); //registruje OpenApi (Swagger)
+
+//Govorimo app da koristimo kontrolere
+builder.Services.AddControllers().AddXmlDataContractSerializerFormatters();
+
+//povezujemo StudentContext.cs sa SqLite bazom preko connection stringa
+builder.Services.AddDbContext<StudentContext> 
+(options =>{
+    options.UseSqlite(builder.Configuration.GetConnectionString("StudentCS"));
+});
+
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+//Pipline podasavanja
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -14,28 +22,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+// mapiramo rude iz nasih kontrolera
+app.MapControllers();
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
