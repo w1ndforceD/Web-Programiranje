@@ -123,3 +123,112 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 
 - Primenimo migraciju (pravi bazu na disku)
 **"dotnet ef database update"** , ovo radi da EF stavara fajl Studenti.db a unutar njega tabelu Studenti.
+
+7. Korak da napunimo StudentController.cs
+- Trebaju nam [HttpPost] i 2 [HttpGet] metode
+```C++
+    public StudentContext Context {get;set;}
+    //Konstruktor za .NET ovde on ubacuje pristup bazi (Dependency Injection)
+    public StudentController(StudentContext context)
+    {
+        Context=context;
+    }
+```
+- Ubacivanje
+```C++
+//Upis studenata u bazu (Ona POST metoda)
+    [HttpPost("DodajStudenta")]
+    public async Task<ActionResult> Dodaj([FromBody] Student student)
+    {
+        try
+        {
+            // kazemo bazi dodaj novog studenta u tabelu Studenti
+            await Context.Studenti.AddAsync(student);
+
+            //sacuvaj sve promene na disk u SQLite
+            await Context.SaveChangesAsync();
+
+            //Vracamo HTTP status 201 (Created) i poruku sa ID-jem koji je baza sama dodelia
+            return StatusCode(201, $"Student {student.brojIndeksa} {student.ime} {student.prezime} je dodat sa ID-jem: {student.ID}");
+        }catch(Exception e)
+        {
+            return BadRequest(e.Message);
+        }
+    }
+```
+
+- Trazenje nesto iz baze
+```C++
+   // Preuzimanje svih ona GET metoda
+    [HttpGet("PreuzmiStudente")]
+    public async Task<ActionResult> Preuzmi()
+    {
+        try
+        {
+            var studenti = await Context.Studenti.ToListAsync();
+            return Ok(studenti);
+        }catch(Exception e)
+        {
+            return BadRequest(e.Message);
+        }
+    }
+
+    //Pretraga po proseku sa GET filterom
+    [HttpGet("PretraziPoProseku/{minProsek}")]
+    public async Task<ActionResult> PretraziPoProseku(double minProsek)
+    {
+        try
+        {
+            //Pravilo .Where() se izvrsava direktno u SQL bazi podataka, ne vucimeo sve u memoriju
+            if(minProsek<6.0 || minProsek > 10.0)
+            {
+                return BadRequest($"Nemoguce unesen prosek {minProsek}");
+            }
+            var studenti = await Context.Studenti.Where(s => s.prosek >= minProsek).ToListAsync();
+            //kao SELECT * FROM Studenti WHERE prosek >= 8.5 npr
+            //Ako je lista prazna, vracam poruku da niko nemo toliki prosek
+            if (studenti.Count == 0)
+            {
+                return BadRequest($"Nijedan student nema prosek veci ili jednak{minProsek}");
+            }
+            else
+            {
+                return Ok(studenti);
+            }
+        }catch(Exception e)
+        {
+            return BadRequest(e.Message);
+        }
+    }
+```
+
+8. Testiranje servera, i trazenje/primanje zahteva od klijenta
+```Bash
+@vezbanje_HostAddress = https://localhost:7000
+
+### 1. Dodaj studenta (POST)
+POST {{vezbanje_HostAddress}}/Student/DodajStudenta
+Content-Type: application/json
+
+{
+  "brojIndeksa": 18520,
+  "ime": "Petar",
+  "prezime": "Petrovic",
+  "prosek": 8.75
+}
+
+###
+
+### 2. Preuzmi sve studente (GET)
+GET {{vezbanje_HostAddress}}/Student/PreuzmiStudente
+
+###
+
+### 3. Pretrazi po proseku (GET sa filterom)
+GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/8.5
+
+###
+
+### 4. Test nerealnog proseka (treba da vrati grešku)
+GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/5.0
+```
