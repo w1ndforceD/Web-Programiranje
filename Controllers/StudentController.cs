@@ -60,6 +60,7 @@ public class StudentController : ControllerBase
             }
             var studenti = await Context.Studenti.Where(s => s.prosek >= minProsek).ToListAsync();
             //kao SELECT * FROM Studenti WHERE prosek >= 8.5 npr
+
             //Ako je lista prazna, vracam poruku da niko nemo toliki prosek
             if (studenti.Count == 0)
             {
@@ -71,7 +72,7 @@ public class StudentController : ControllerBase
             }
         }catch(Exception e)
         {
-            return BadRequest(e.Message);
+            return BadRequest("Sjebao sam bazu namerno" + e.Message);
         }
     }
 
