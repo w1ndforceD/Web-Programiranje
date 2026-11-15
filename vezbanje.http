@@ -24,4 +24,4 @@ GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/8.5
 ###
 
 ### 4. Test nerealnog proseka (treba da vrati grešku)
-GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/dadiuasdo
+GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/5.0

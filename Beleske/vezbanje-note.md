@@ -54,7 +54,7 @@ dotnet add package Microsoft.EntityFrameworkCore.Design --version 10.0.14
 (Nekad ne mora ova verzija pored ako sve radi moze samo bez al posto je ovde .NET 10.0 mora tako)
 
 2. Korak napravimo Implicit.cs i dodamo globalne 
-``` C++
+```C#
 global using Microsoft.EntityFrameworkCore; // ovo je za bazu podataka (DbContext, DbSet, ToListAsync() itd)
 global using Microsoft.AspNetCore.Mvc; // ovo je za kontrolere ([HttpGet], [HttpPost], ControllerBase)
 global using vezbanje.Models; // ovo je da kontroleri automatski vide nase klase
@@ -89,7 +89,7 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
   }
 ```
 - Sad se prebacujemo u Program.cs, i brisemo onaj weather template, ostavljamo AddOpenApi();, i dodajemo:
-```C++
+```C#
   // ovo govori .NETu da on treba da aktivira podrsku za kontrolne fajlove u Controllers folderu
   builder.Services.AddControllers().AddXmlDataContractSerializerFormatters();
 
@@ -126,7 +126,7 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 
 7. Korak da napunimo StudentController.cs
 - Trebaju nam [HttpPost] i 2 [HttpGet] metode
-```C++
+```C#
     public StudentContext Context {get;set;}
     //Konstruktor za .NET ovde on ubacuje pristup bazi (Dependency Injection)
     public StudentController(StudentContext context)
@@ -135,7 +135,7 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
     }
 ```
 - Ubacivanje
-```C++
+```C#
 //Upis studenata u bazu (Ona POST metoda)
     [HttpPost("DodajStudenta")]
     public async Task<ActionResult> Dodaj([FromBody] Student student)
@@ -158,7 +158,7 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 ```
 
 - Trazenje nesto iz baze
-```C++
+```C#
    // Preuzimanje svih ona GET metoda
     [HttpGet("PreuzmiStudente")]
     public async Task<ActionResult> Preuzmi()
@@ -232,3 +232,7 @@ GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/8.5
 ### 4. Test nerealnog proseka (treba da vrati grešku)
 GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/5.0
 ```
+
+### Novi zadatak ###
+- dotnet new webapi --use-controllers -o Fakultet (ovo pravi novi folder sa webapi)
+- code -r Fakultet (-r znaci da reuseuje prozor ovaj samo da se prebaci)
