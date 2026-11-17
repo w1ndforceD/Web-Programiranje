@@ -1,6 +1,6 @@
 namespace Fakultet.Controllers;
 
-[Route("Controllers")]
+[Route("Predmet")]
 [ApiController]
 public class PredmetControllers : Controller
 {
@@ -12,4 +12,17 @@ public class PredmetControllers : Controller
     }
 
     // ovde pisem [Http] zahteve 
+    [HttpPost("DodajPredmet")]
+    public async Task<ActionResult> DodajPredmet([FromBody] Predmet predmet)
+    {
+        try
+        {
+            await Context.predmet.AddAsync(predmet);
+            await Context.SaveChangesAsync();
+            return Ok();
+        }catch(Exception ex)
+        {
+            return StatusCode(500, "Pukla je baza"+ ex.Message);
+        }
+    }
 }

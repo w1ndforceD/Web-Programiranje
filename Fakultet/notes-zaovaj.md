@@ -1,3 +1,49 @@
+### Tekst zadatka ###
+- AI zadatak fakulteti
+*** Fakultet – Evidencija Predmeta ***
+Napisati Web API aplikaciju koja omogućava evidenciju i upravljanje predmetima na fakultetu. 
+Podatke perzistirati u SQLite bazi podataka.
+
+Model: Predmet
+
+Svaki predmet u sistemu sadrži:
+
+Jedinstveni identifikator predmeta (ID)
+Naziv predmeta (obavezno)
+Šifru predmeta (obavezno, npr. "CS204")
+Broj ESPB bodova
+Semestar u kome se predmet sluša (vrednosti od 1 do 8)
+
+**Zahtevi aplikacije (Funkcionalnosti):**
+
+- Dodavanje novog predmeta
+  Omogućiti upis novog predmeta u bazu podataka. Korisnik ne šalje ID predmeta, već ga baza sama dodeljuje. Nakon uspešnog upisa vratiti odgovarajući statusni kod i poruku sa dodeljenim ID-jem.
+
+- Prikaz svih predmeta
+  Omogućiti preuzimanje liste svih predmeta koji se nalaze u bazi podataka.
+
+- Pretraga predmeta po semestru
+  Omogućiti pretragu predmeta za prosleđeni semestar:
+
+Proveriti validnost unetog semestra (mora biti u opsegu od 1 do 8). Ukoliko nije, vratiti grešku.
+Pretragu izvršiti direktno u bazi podataka.
+Ukoliko u traženom semestru nema evidentiranih predmeta, vratiti odgovarajuću informaciju.
+
+**Izmena ESPB bodova**
+Omogućiti izmenu broja ESPB bodova za postojeći predmet:
+
+Prosleđuju se ID predmeta i nova vrednost ESPB bodova.
+Proveriti da li je uneta nova vrednost bodova u opsegu od 1 do 30.
+Proveriti da li predmet sa zadatim ID-jem postoji u bazi pre izmene.
+
+Brisanje predmeta
+Omogućiti brisanje predmeta iz baze podataka na osnovu prosleđenog ID-ja. Ukoliko predmet ne postoji, vratiti odgovarajuću grešku.
+
+
+### Notes ###
+- dotnet new webapi --use-controllers -o Fakultet (ovo pravi novi folder sa webapi)
+- code -r Fakultet (-r znaci da reuseuje prozor ovaj samo da se prebaci)
+
 [1]dotnet add package Microsoft.EntityFrameworkCore.Sqlite --version 10.0.15
 [1]dotnet add package Microsoft.EntityFrameworkCore.Design --version 10.0.15
 
@@ -5,7 +51,7 @@
 - zajebo sam i ovo:
 ```JSON
 "ConnectionStrings": {
-    "PredmetCS": "DataSource=Fakultet.db" datasource sam zajebo
+    "PredmetCS": "Data Source=Fakultet.db" datasource sam zajebo
   }
 ```
 
@@ -13,17 +59,17 @@
 ```C#
 builder.Services.AddDbContext<FakultetContext>(options =>
 {
-    options.UseSqlite(builder.Configuration.GetConnectionString("FakultetCS"));
+    options.UseSqlite(builder.Configuration.GetConnectionString("PredmetCS"));
 });
 
 builder.Services.AddControllers().AddXmlDataContractSerializerFormatters();// ovo sam se kao setio
 ```
 
-[] PredmetController.cs
+[2] PredmetController.cs # ostalo isto zahteve da napisem
 [1] FakultetContext.cs
 [1] Predmet.cs
 [1] appsettings.json
 [1] lauchSettings.json
-[] Fakultet.http
+[2] Fakultet.http # ostalo da implementiram zahteve
 [1] Implicit.cs
 [1] Program.cs

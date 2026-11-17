@@ -9,7 +9,7 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<FakultetContext>(options =>
 {
-    options.UseSqlite(builder.Configuration.GetConnectionString("FakultetCS"));
+    options.UseSqlite(builder.Configuration.GetConnectionString("PredmetCS"));// onaj string iz appsettings json
 });
 
 var app = builder.Build();

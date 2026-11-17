@@ -1,6 +1,13 @@
-@Fakultet_HostAddress = http://localhost:5198
+@Fakultet_HostAddress = https://localhost:7000
 
-GET {{Fakultet_HostAddress}}/weatherforecast/
-Accept: application/json
+### bitan razmak ovde izgleda  :)
+POST {{Fakultet_HostAddress}}/Predmet/DodajPredmet
+Content-Type: application/json
 
-###
+{ 
+    "Naziv": "Osnovi elektrotehnika",
+    "SifraPredmeta": "3O32455RI",
+    "ESPB": 7
+}
+
+

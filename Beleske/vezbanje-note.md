@@ -125,6 +125,10 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 **"dotnet ef database update"** , ovo radi da EF stavara fajl Studenti.db a unutar njega tabelu Studenti.
 
 7. Korak da napunimo StudentController.cs
+
+- Na vrh treba dodamo 
+[Route("[controller]")] ili [Route("Predmet")]
+
 - Trebaju nam [HttpPost] i 2 [HttpGet] metode
 ```C#
     public StudentContext Context {get;set;}
@@ -204,12 +208,12 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 
 8. Testiranje servera, i trazenje/primanje zahteva od klijenta
 ```Bash
-@vezbanje_HostAddress = https://localhost:7000
+@vezbanje_HostAddress = https://localhost:7000 ### ovo treba generalno da se doda http(s) i 7000
 
 ### 1. Dodaj studenta (POST)
-POST {{vezbanje_HostAddress}}/Student/DodajStudenta
+POST {{vezbanje_HostAddress}}/Student/DodajStudenta ### /Student je kontroler jer kod kontroler stavimo gore [Route("Student")] i u StudentController.cs
 Content-Type: application/json
-
+### i ovde obavezno razmak
 {
   "brojIndeksa": 18520,
   "ime": "Petar",
