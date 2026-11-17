@@ -5,9 +5,20 @@ POST {{Fakultet_HostAddress}}/Predmet/DodajPredmet
 Content-Type: application/json
 
 { 
-    "Naziv": "Osnovi elektrotehnika",
-    "SifraPredmeta": "3O32455RI",
-    "ESPB": 7
+    "Naziv": "Osnovi elektrotehnika 2",
+    "SifraPredmeta": "3O3245e5RI",
+    "ESPB": 6,
+    "semestar": 2
 }
 
+### da prikaze sve predmete
+GET {{Fakultet_HostAddress}}/Predmet/SviPredmeti
+
+### da prikaze sve predmete odredjenog semesta
+GET {{Fakultet_HostAddress}}/Predmet/PretragaPoSemestru/2
+
+### Azurira izmenu ESPB bodova
+PUT {{Fakultet_HostAddress}}/Predmet/IzmenaESPB/2/3
+
+### Brisanje elemenata
 

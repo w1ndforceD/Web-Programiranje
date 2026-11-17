@@ -25,4 +25,59 @@ public class PredmetControllers : Controller
             return StatusCode(500, "Pukla je baza"+ ex.Message);
         }
     }
+
+    [HttpGet("SviPredmeti")]
+    public async Task<ActionResult> SviPredmeti()
+    {
+        try
+        {
+            var predmeti = await Context.predmet.ToListAsync();
+            if (predmeti.Count()==0)
+            {
+                return BadRequest("Nema predmeta u bazi");
+            }
+            return Ok(predmeti);
+        }catch(Exception ex)
+        {
+            return StatusCode(500, "Pukla baza"+ ex.Message);
+        }
+    }
+
+    [HttpGet("PretragaPoSemestru/{semestar}")]
+    public async Task<ActionResult> PretragaPoSemestru(int semestar)
+    {
+        try
+        {
+            if(semestar>8 || semestar < 1)
+            {
+                return BadRequest("Lose izabran semestar");
+            }
+
+            var predmet = await Context.predmet.Where(s=> semestar==s.semestar).ToListAsync();
+
+            if (predmet.Count == 0)
+            {
+                return BadRequest("Ili nema predmeta na ovom semestru ili nisu dodati");
+            }
+            else
+            {
+                return Ok(predmet);
+            }
+        }catch(Exception ex)
+        {
+            return StatusCode(500, "Pukla baza" + ex.Message );
+        }
+    }
+    [HttpPut("IzmenaESPB/{IDPredmeta}/{noviESPB}")]
+    public async Task<ActionResult> IzmenaESPB(int IDPredmeta, int noviESPB)
+    {
+        try
+        {
+            var predmet = await Context.predmet.Where(s => s.ID==IDPredmeta).ExecuteUpdateAsync(s => s.SetProperty(p => p.ESPB, noviESPB));
+            return StatusCode(200, "Sve radi kume");
+        }catch(Exception ex)
+        {
+            return StatusCode(500, "Baza adios" + ex.Message);
+        }
+    }
 }

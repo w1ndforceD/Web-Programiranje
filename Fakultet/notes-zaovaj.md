@@ -65,11 +65,13 @@ builder.Services.AddDbContext<FakultetContext>(options =>
 builder.Services.AddControllers().AddXmlDataContractSerializerFormatters();// ovo sam se kao setio
 ```
 
-[2] PredmetController.cs # ostalo isto zahteve da napisem
+- Zajebo sam vecinu kontrolera
+
+[1] PredmetController.cs 
 [1] FakultetContext.cs
 [1] Predmet.cs
 [1] appsettings.json
 [1] lauchSettings.json
-[2] Fakultet.http # ostalo da implementiram zahteve
+[1] Fakultet.http 
 [1] Implicit.cs
 [1] Program.cs

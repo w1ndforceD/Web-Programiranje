@@ -169,7 +169,7 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
     {
         try
         {
-            var studenti = await Context.Studenti.ToListAsync();
+            var studenti = await Context.Studenti.ToListAsync(); // studenti ovde je tabela 
             return Ok(studenti);
         }catch(Exception e)
         {
@@ -202,6 +202,37 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
         }catch(Exception e)
         {
             return BadRequest(e.Message);
+        }
+    }
+
+
+    // primer kako se nesto menja tjst where+izmena sa PUT
+    [HttpPut("IzmenaESPB/{IDPredmeta}/{noviESPB}")]
+    public async Task<ActionResult> IzmenaESPB(int IDPredmeta, int noviESPB)
+    {
+        try
+        {
+            var predmet = await Context.predmet.Where(s => s.ID==IDPredmeta).ExecuteUpdateAsync(s => s.SetProperty(p => p.ESPB, noviESPB));
+            return StatusCode(200, "Sve radi kume");
+        }catch(Exception ex)
+        {
+            return StatusCode(500, "Baza adios" + ex.Message);
+        }
+    }
+
+    // ili moze ovako da se radi isto
+
+    [HttpPut("IzmenaESPB/{IDPredmeta}/{noviESPB}")]
+    public async Task<ActionResult> IzmenaESPB(int IDPredmeta, int noviESPB)
+    {
+        try
+        {
+            var predmet = await Context.predmet.FindAsync(idPredmeta);
+            predmet.ESPB = noviEspb;
+            return StatusCode(200, "Sve radi kume");
+        }catch(Exception ex)
+        {
+            return StatusCode(500, "Baza adios" + ex.Message);
         }
     }
 ```
@@ -237,47 +268,3 @@ GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/8.5
 GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/5.0
 ```
 
-### Novi zadatak ###
-- dotnet new webapi --use-controllers -o Fakultet (ovo pravi novi folder sa webapi)
-- code -r Fakultet (-r znaci da reuseuje prozor ovaj samo da se prebaci)
-
-
-2) AI zadatak fakulteti
-*** Fakultet – Evidencija Predmeta ***
-Napisati Web API aplikaciju koja omogućava evidenciju i upravljanje predmetima na fakultetu. 
-Podatke perzistirati u SQLite bazi podataka.
-
-Model: Predmet
-
-Svaki predmet u sistemu sadrži:
-
-Jedinstveni identifikator predmeta (ID)
-Naziv predmeta (obavezno)
-Šifru predmeta (obavezno, npr. "CS204")
-Broj ESPB bodova
-Semestar u kome se predmet sluša (vrednosti od 1 do 8)
-
-**Zahtevi aplikacije (Funkcionalnosti):**
-
-- Dodavanje novog predmeta
-  Omogućiti upis novog predmeta u bazu podataka. Korisnik ne šalje ID predmeta, već ga baza sama dodeljuje. Nakon uspešnog upisa vratiti odgovarajući statusni kod i poruku sa dodeljenim ID-jem.
-
-- Prikaz svih predmeta
-  Omogućiti preuzimanje liste svih predmeta koji se nalaze u bazi podataka.
-
-- Pretraga predmeta po semestru
-  Omogućiti pretragu predmeta za prosleđeni semestar:
-
-Proveriti validnost unetog semestra (mora biti u opsegu od 1 do 8). Ukoliko nije, vratiti grešku.
-Pretragu izvršiti direktno u bazi podataka.
-Ukoliko u traženom semestru nema evidentiranih predmeta, vratiti odgovarajuću informaciju.
-
-**Izmena ESPB bodova**
-Omogućiti izmenu broja ESPB bodova za postojeći predmet:
-
-Prosleđuju se ID predmeta i nova vrednost ESPB bodova.
-Proveriti da li je uneta nova vrednost bodova u opsegu od 1 do 30.
-Proveriti da li predmet sa zadatim ID-jem postoji u bazi pre izmene.
-
-Brisanje predmeta
-Omogućiti brisanje predmeta iz baze podataka na osnovu prosleđenog ID-ja. Ukoliko predmet ne postoji, vratiti odgovarajuću grešku.
