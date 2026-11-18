@@ -19,7 +19,7 @@ public class PredmetControllers : Controller
         {
             await Context.predmet.AddAsync(predmet);
             await Context.SaveChangesAsync();
-            return Ok();
+            return StatusCode(201, $"Uspesno unet podatatak {predmet.ID}");
         }catch(Exception ex)
         {
             return StatusCode(500, "Pukla je baza"+ ex.Message);

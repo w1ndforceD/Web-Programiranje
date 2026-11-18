@@ -142,7 +142,7 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 ```C#
 //Upis studenata u bazu (Ona POST metoda)
     [HttpPost("DodajStudenta")]
-    public async Task<ActionResult> Dodaj([FromBody] Student student)
+    public async Task<ActionResult> Dodaj([FromBody] Student student) // ovo [FromBody]
     {
         try
         {
