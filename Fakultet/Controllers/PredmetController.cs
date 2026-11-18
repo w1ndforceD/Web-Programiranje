@@ -2,7 +2,7 @@ namespace Fakultet.Controllers;
 
 [Route("Predmet")]
 [ApiController]
-public class PredmetControllers : Controller
+public class PredmetControllers : ControllerBase
 {
     public FakultetContext Context {get;set;} // DbContext kao i guess
 
@@ -68,14 +68,29 @@ public class PredmetControllers : Controller
             return StatusCode(500, "Pukla baza" + ex.Message );
         }
     }
-
+   
     [HttpPut("IzmenaESPB/{IDPredmeta}/{noviESPB}")]
     public async Task<ActionResult> IzmenaESPB(int IDPredmeta, int noviESPB)
     {
         try
         {
-            var predmet = await Context.predmet.Where(s => s.ID==IDPredmeta).ExecuteUpdateAsync(s => s.SetProperty(p => p.ESPB, noviESPB));
-            return StatusCode(200, "Sve radi kume");
+            if(noviESPB<1 || noviESPB > 30)
+            {
+                return BadRequest("Novouneseni ESPB bodovi nisu u odgovarajucem opsegu");
+            }
+            //"Proveriti da li predmet sa zadatim ID-jem postoji u bazi pre izmene."
+            var predmet = await Context.predmet.FindAsync(IDPredmeta);
+            if (predmet == null)
+            {
+                return BadRequest("Ne postoji ovaj predmet sa ovim ID-jem");
+            }
+            else
+            {
+                predmet.ESPB=noviESPB;
+                await Context.SaveChangesAsync();
+                return StatusCode(200, "Sve radi kume");
+
+            }
         }catch(Exception ex)
         {
             return StatusCode(500, "Baza adios" + ex.Message);

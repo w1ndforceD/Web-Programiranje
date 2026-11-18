@@ -97,15 +97,13 @@ Kod dodavanja novog predmeta (DodajPredmet):
 
 U tekstu zadatka piše:
 
-"Nakon uspešnog upisa vratiti odgovarajući statusni kod i poruku sa dodeljenim ID-jem."
 
-Propust: Trenutno vraćaš samo prazan odgovor bez informacije o dodeljenom ID-ju.
 
 Kod izmene ESPB bodova (IzmenaESPB):
 
 U tekstu zadatka piše:
 
-"Proveriti da li je uneta nova vrednost bodova u opsegu od 1 do 30."
+
 "Proveriti da li predmet sa zadatim ID-jem postoji u bazi pre izmene."
 
 Propusti:
