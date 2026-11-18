@@ -142,7 +142,7 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 ```C#
 //Upis studenata u bazu (Ona POST metoda)
     [HttpPost("DodajStudenta")]
-    public async Task<ActionResult> Dodaj([FromBody] Student student) // ovo [FromBody]
+    public async Task<ActionResult> Dodaj([FromBody] Student student)
     {
         try
         {
@@ -268,3 +268,42 @@ GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/8.5
 GET {{vezbanje_HostAddress}}/Student/PretraziPoProseku/5.0
 ```
 
+###  *** Objasnjenje za trazenje po tabeli da pogledam kuci ***
+DA, apsolutno prolazi i donosi maksimalne poene! 🎯
+
+Evo zašto:
+
+1. Šta donosi 0 poena (šta profesor ZABRANJUJE)?
+
+0 poena se dobija kada neko povuče celu bazu u radnu memoriju (RAM) i onda u C#-u traži:
+
+csharp
+// ❌ OVO DONOSI 0 POENA:
+var sviPredmeti = await Context.predmet.ToListAsync(); // Povukao milion redova iz baze u RAM!
+var predmet = sviPredmeti.FirstOrDefault(p => p.ID == idPredmeta); // I u C#-u traži
+
+Ovo je katastrofalno za performanse jer guši i mrežu i server.
+
+2. Šta radi FindAsync(id)?
+
+Kada napišeš:
+
+csharp
+// ✅ OVO JE ISPRAVNO:
+var predmet = await Context.predmet.FindAsync(idPredmeta);
+
+Entity Framework u pozadini pošalje bazi direktan SQL upit:
+
+sql
+SELECT * FROM Predmet WHERE ID = 5 LIMIT 1;
+
+Baza SQLite pretraži indeks i serveru pošalje samo i isključivo taj jedan jedini red! Ništa drugo se ne povlači.
+
+Dokaz iz asistentovog koda:
+
+Ako pogledaš asistentov kod iz Cas2 (GradController.cs, linije 100 i 125), videćeš da je asistent za izmenu i brisanje napisao tačno to:
+
+csharp
+var grad = await Context.Gradovi.FindAsync(idGrada);
+
+Dakle, i FindAsync(id) i .Where(s => s.ID == id).FirstOrDefaultAsync() su 100% dozvoljeni i traženi na ispitu, jer pretragu radi baza, a ne C# memorija!

@@ -1,0 +1,64 @@
+Ovo je savršen trenutak za **ključnu stvar koja se traži na svakom kolokvijumu: Relacija 1:N (Jedan-prema-više) i povezivanje dve tabele!**
+
+Ovaj zadatak uzima prvu polovinu tvog ispitnog zadatka sa restoranima. Nema recepata i skladišta (to je tek sledeći nivo), ali uvodi **povezivanje restorana sa gradovima**, **ocenjivanje** i **projekcije podataka**.
+
+---
+
+# Web programiranje
+## Gradovi i Restorani (Relacije i Agregacija)
+
+Napisati Web API aplikaciju koja omogućava evidenciju gradova i restorana koji posluju u tim gradovima. Podatke čuvati u SQLite bazi.
+
+---
+
+### Modeli:
+
+#### 1. Model: `Grad`
+- `ID` (jedinstveni identifikator, primarni ključ)
+- `Naziv` (obavezno, npr. *"Niš"*)
+- `BrojStanovnika` (ceo broj)
+- `Restorani` (lista restorana koji se nalaze u tom gradu)
+
+#### 2. Model: `Restoran`
+- `ID` (jedinstveni identifikator, primarni ključ)
+- `Naziv` (obavezno, npr. *"Stara Srbija"*)
+- `TipHrane` (obavezno, npr. *"Nacionalna"*, *"Italijanska"*)
+- `ZbirOcena` (decimalni broj / double, zbir svih ocena koje su korisnici dali)
+- `BrojOcena` (ceo broj, ukupan broj korisnika koji su ocenili restoran)
+- `ProsecnaOcena` (računata vrednost: `ZbirOcena / BrojOcena` – **ne čuva se u bazi**, već se računa u C#-u!)
+- `Grad` (referenca na grad kome restoran pripada)
+
+---
+
+### Zahtevi aplikacije (Funkcionalnosti):
+
+#### 1. Dodavanje grada (`POST`)
+- Omogućiti upis novog grada u bazu.
+- Vratiti status `201 Created` sa dodeljenim ID-jem.
+
+#### 2. Dodavanje restorana u određeni grad (`POST`)
+- Prilikom dodavanja novog restorana prosleđuje se i **ID grada** u kome se restoran otvara (npr. kroz rutu `DodajRestoran/{idGrada}`).
+- Proveriti da li grad sa tim ID-jem postoji u bazi pre dodavanja. Ako ne postoji, vratiti grešku.
+- Povezati restoran sa pronađenim gradom, upisati ga u bazu i postaviti inicijalne vrednosti za ocene na 0.
+
+#### 3. Prikaz restorana za odabrani grad (`GET`)
+- Za prosleđeni `idGrada` vratiti listu svih restorana u tom gradu.
+- **Važno:** Vratiti samo osnovne podatke za svaki restoran: `ID`, `Naziv`, `TipHrane` i `ProsecnaOcena` (koristiti projekciju `.Select(...)` kako ne bi povlačio nepotrebne podatke i izbegao ciklične reference).
+
+#### 4. Ocenjivanje restorana (`PUT`)
+- Korisnik prosleđuje `idRestorana` i ocenu (vrednost od 1 do 5).
+- Proveriti validnost unete ocene (mora biti između 1 i 5).
+- Proveriti da li restoran postoji u bazi.
+- Ažurirati statistiku restorana: uvećati `ZbirOcena` za unetu ocenu, i uvećati `BrojOcena` za 1.
+- Snimiti izmene u bazu i vratiti poruku sa novom prosečnom ocenom tog restorana.
+
+#### 5. Pretraga restorana po minimalnoj oceni (`GET`)
+- Za prosleđeni `idGrada` i `minOcena`, vratiti sve restorane iz tog grada čija je prosečna ocena veća ili jednaka od tražene vrednosti.
+- Pretragu izvršiti na nivou baze podataka.
+
+---
+
+**Ispitne napomene:**
+- Pripaziti na **`[JsonIgnore]`** na navigacionom svojstvu kako JSON serijalizacija ne bi upala u beskonačnu petlju (Grad ima Restoran, a Restoran ima Grad).
+- Računato svojstvo `ProsecnaOcena` obeležiti tako da ga Entity Framework ne upisuje kao kolonu u tabelu.
+- Sve metode moraju biti asinhrone i vraćati odgovarajuće HTTP statusne kodove.
