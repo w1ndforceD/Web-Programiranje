@@ -75,3 +75,44 @@ builder.Services.AddControllers().AddXmlDataContractSerializerFormatters();// ov
 [1] Fakultet.http 
 [1] Implicit.cs
 [1] Program.cs
+
+
+### sta treba da se zavrsi sutra
+Pregledao sam tvoj projekat i uporedio ga direktno sa tekstom zadatka.
+
+Kratak odgovor: Nisi još uvek 100% završio zadatak (urađeno je oko 75–80%).
+
+Pošto si naglasio da ne diram kod i ne dajem hintove, evo samo čistog pregleda po tačkama specifikacije šta je ispunjeno, a gde postoje propusti:
+
+✅ Šta je kompletno i tačno urađeno:
+Prikaz svih predmeta:
+U potpunosti urađeno po zahtevu.
+Pretraga predmeta po semestru:
+U potpunosti urađeno po svim zahtevima (provera opsega 1–8, pretraga u bazi, provera ako nema predmeta).
+Brisanje predmeta:
+U potpunosti urađeno (brisanje po ID-ju uz proveru postojanja).
+❌ Šta NIJE završeno ili ima propuste (u odnosu na tekst zadatka):
+
+Kod dodavanja novog predmeta (DodajPredmet):
+
+U tekstu zadatka piše:
+
+"Nakon uspešnog upisa vratiti odgovarajući statusni kod i poruku sa dodeljenim ID-jem."
+
+Propust: Trenutno vraćaš samo prazan odgovor bez informacije o dodeljenom ID-ju.
+
+Kod izmene ESPB bodova (IzmenaESPB):
+
+U tekstu zadatka piše:
+
+"Proveriti da li je uneta nova vrednost bodova u opsegu od 1 do 30."
+"Proveriti da li predmet sa zadatim ID-jem postoji u bazi pre izmene."
+
+Propusti:
+Nedostaje validacija da li je nova vrednost između 1 i 30.
+Nedostaje provera da li predmet sa tim ID-jem uopšte postoji u bazi pre nego što se izvrši izmena.
+
+Baza i model (Infrastruktura):
+
+Dodao si polje semestar u C# klasu Predmet.cs, ali migracija za novu kolonu semestar još uvek nije kreirana niti primenjena na bazu.
+Naziv Connection Stringa u appsettings.json i Program.cs se i dalje razlikuje (PredmetCS vs FakultetCS).

@@ -68,6 +68,7 @@ public class PredmetControllers : Controller
             return StatusCode(500, "Pukla baza" + ex.Message );
         }
     }
+
     [HttpPut("IzmenaESPB/{IDPredmeta}/{noviESPB}")]
     public async Task<ActionResult> IzmenaESPB(int IDPredmeta, int noviESPB)
     {
@@ -75,6 +76,31 @@ public class PredmetControllers : Controller
         {
             var predmet = await Context.predmet.Where(s => s.ID==IDPredmeta).ExecuteUpdateAsync(s => s.SetProperty(p => p.ESPB, noviESPB));
             return StatusCode(200, "Sve radi kume");
+        }catch(Exception ex)
+        {
+            return StatusCode(500, "Baza adios" + ex.Message);
+        }
+    }
+
+    [HttpDelete("BrisanjePredmeta/{IDPredmeta}")]
+    public async Task<ActionResult> BrisanjePredmeta(int IDPredmeta)
+    {
+        try
+        {
+            var predmett = await Context.predmet.FindAsync(IDPredmeta);
+            
+            if (predmett == null)
+            {
+                return NotFound("Uneli ste ID nepostojeceg predmeta");
+            }
+            else
+            {
+                Context.predmet.Remove(predmett);
+
+                await Context.SaveChangesAsync();
+                return Ok("Sve znas kume");
+            }
+
         }catch(Exception ex)
         {
             return StatusCode(500, "Baza adios" + ex.Message);

@@ -21,4 +21,4 @@ GET {{Fakultet_HostAddress}}/Predmet/PretragaPoSemestru/2
 PUT {{Fakultet_HostAddress}}/Predmet/IzmenaESPB/2/3
 
 ### Brisanje elemenata
-
+DELETE  {{Fakultet_HostAddress}}/Predmet/BrisanjePredmeta/2
