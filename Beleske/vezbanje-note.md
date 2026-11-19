@@ -69,6 +69,23 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 ```C++ 
   namespace vezbanje.Models; // vezbanje je ime projekta!!! .Models folder tako isto i za Controlers
 ```
+- dosta bitna stvar jesu i [NotMapped] za stvari koje ne cuvamo u bazi nego racunamo lokalno i [JsonIgnore] da kad nebih pokrenuo aplikaciju iz zatrazio podatke da nebi upao u beskonacnu petlju
+- Primeri za [NotMapped] i [JsonIgnore]
+```C#
+    [NotMapped]
+        public double ProsecnaOcena
+        {
+            get
+            {
+                if (BrojOcena == 0) return 0;
+                return ZbirOcena / BrojOcena;
+            }
+        }   
+        
+        [JsonIgnore]
+        public Grad grad{get;set;}
+```
+
 
 4. Korak pravimo StudentContext.cs (DbContext.cs) u Models folderu (Povezivanje sa bazom)
 - Pravimo samu klasu i da nasa klasa nasledjuje [: DbContext], da bi povuko odatke
@@ -76,8 +93,10 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
      **kolone**
 *red* [ ][ ][ ]
 
-```C++
+```C#
   DbSet<Student> Studenti { get; set; }
+
+  public StudentContext(DbContextOptions options) : base(options)
 ```
 
 5. Korak povezivanje baze u appsettings.json i Program.cs
@@ -128,6 +147,8 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 
 - Na vrh treba dodamo 
 [Route("[controller]")] ili [Route("Predmet")]
+[ApiController]
+[Route("[controller]")]
 
 - Trebaju nam [HttpPost] i 2 [HttpGet] metode
 ```C#

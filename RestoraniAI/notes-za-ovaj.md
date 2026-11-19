@@ -83,3 +83,9 @@ Napisati Web API aplikaciju koja omogućava evidenciju gradova i restorana koji 
 6) Napravljeni i popunjeni Grad.cs i Restorani.cs 
 
 7) Napravljen RestoranContext.cs  (DbContext.cs)
+
+8) Napravljen i popunjen delimicno GradController.cs i RestoranController.cs i ukucan komande poput
+   - dotnet ef migrations add V1
+   - dotnet ef database update
+
+9) 
