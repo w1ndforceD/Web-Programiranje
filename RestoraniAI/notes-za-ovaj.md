@@ -13,13 +13,13 @@ Napisati Web API aplikaciju koja omogućava evidenciju gradova i restorana koji 
 
 ### Modeli:
 
-#### 1. Model: `Grad`
+#### 1. Model: `Grad` [✓]
 - `ID` (jedinstveni identifikator, primarni ključ)
 - `Naziv` (obavezno, npr. *"Niš"*)
 - `BrojStanovnika` (ceo broj)
 - `Restorani` (lista restorana koji se nalaze u tom gradu)
 
-#### 2. Model: `Restoran`
+#### 2. Model: `Restoran` [✓]
 - `ID` (jedinstveni identifikator, primarni ključ)
 - `Naziv` (obavezno, npr. *"Stara Srbija"*)
 - `TipHrane` (obavezno, npr. *"Nacionalna"*, *"Italijanska"*)
@@ -62,3 +62,24 @@ Napisati Web API aplikaciju koja omogućava evidenciju gradova i restorana koji 
 - Pripaziti na **`[JsonIgnore]`** na navigacionom svojstvu kako JSON serijalizacija ne bi upala u beskonačnu petlju (Grad ima Restoran, a Restoran ima Grad).
 - Računato svojstvo `ProsecnaOcena` obeležiti tako da ga Entity Framework ne upisuje kao kolonu u tabelu.
 - Sve metode moraju biti asinhrone i vraćati odgovarajuće HTTP statusne kodove.
+
+
+
+
+# Notes dok radim zadatak
+
+1) Dodao sam paktete
+[✓] dotnet add package Microsoft.EntityFrameworkCore.Design
+[✓] dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+
+2) Napravio sam foldere Models i Controllers
+
+3) Napravio *Implicit.cs* i dodao sam sve neophodne globalne
+
+4) Prepravio *lauchSettings.json* oba HTTP/S
+
+5) Prepravio *appsettings.json* sam prepravio (imao sam gresku sa zagradama nisam zapamtio kako treba i treba = "Data Source = XY.db", lepo opominajao kompajler)
+
+6) Napravljeni i popunjeni Grad.cs i Restorani.cs 
+
+7) Napravljen RestoranContext.cs  (DbContext.cs)
