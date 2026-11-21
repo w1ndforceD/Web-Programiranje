@@ -89,19 +89,11 @@ public class RestoranController : ControllerBase
         }
     }
 
-    /*
-    #### 4. Ocenjivanje restorana (`PUT`)
-    - Korisnik prosleđuje `idRestorana` i ocenu (vrednost od 1 do 5).
-    - Proveriti validnost unete ocene (mora biti između 1 i 5).
-    - Proveriti da li restoran postoji u bazi.
-    - Ažurirati statistiku restorana: uvećati `ZbirOcena` za unetu ocenu, i uvećati `BrojOcena` za 1.
-    - Snimiti izmene u bazu i vratiti poruku sa novom prosečnom ocenom tog restorana.*/
-
     [HttpPut("OcenjivanjeRestorana/{IDRestorana}/{DataOcena}")]
     public async Task<ActionResult> OcenjivanjeRestorana(int IDRestorana, int DataOcena)
     {
         //Provera ocene
-        if(DataOcena>5 && DataOcena < 1)
+        if(DataOcena>5 || DataOcena < 1)
         {
             return BadRequest("Pogresno unesena ocena.");
         }
@@ -117,13 +109,35 @@ public class RestoranController : ControllerBase
                 restoran.BrojOcena++;
                 restoran.ZbirOcena+=DataOcena;
                 
-                await Context.Restorani.SaveChangesAsync();
+                await Context.SaveChangesAsync();
 
-                return Ok();
+                return Ok(restoran.ProsecnaOcena);
             }
         }catch(Exception ex)
         {
             return StatusCode(500,"Greska sa bazom "+ ex.Message);
+        }
+    }
+
+    /*#### 5. Pretraga restorana po minimalnoj oceni (`GET`)
+    - Za prosleđeni `idGrada` i `minOcena`, vratiti sve restorane iz tog grada čija je prosečna ocena veća 
+    ili jednaka od tražene vrednosti.
+    - Pretragu izvršiti na nivou baze podataka.*/
+
+    [HttpGet("PretragaRestorana")]
+    public async Task<ActionResult> PretragaRestorana(int idGrada, int minOcena)
+    {
+        if (minOcena < 1)
+        {
+            return BadRequest($"Uneli ste pogresnu skalu za ocenu {minOcena}");
+        }
+        try
+        {
+            
+        }
+        catch(Exception ex)
+        {
+            return StatusCode(500, "Greska sa bazon: "+ ex.Message);
         }
     }
 }
