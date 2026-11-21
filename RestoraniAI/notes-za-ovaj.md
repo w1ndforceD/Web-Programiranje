@@ -88,4 +88,7 @@ Napisati Web API aplikaciju koja omogućava evidenciju gradova i restorana koji 
    - dotnet ef migrations add V1
    - dotnet ef database update
 
-9) 
+9) Napravio sam HTTP zahteve:
+   - [HttpPost] za GradController.cs za dodavanje Grada u Grad tabelu
+   - [HttpPost] za RestoranController.cs za dodavanje restorana u odredjeni grad
+   - [HttpGet] za RestoranController.cs kada trazim u nekom gradu sve restorane

@@ -256,6 +256,51 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
             return StatusCode(500, "Baza adios" + ex.Message);
         }
     }
+
+
+    //Dosta vise ugnjezden upit gde se traze svi restorani iz nekog grada
+    [HttpGet("PrikazRestoranaZaGrad/{IDGrada}")]
+    public async Task<ActionResult> PrikazRestoranaZaGrad(int IDGrada)
+    {
+        try
+        {
+            //Provera da li grad uposte postoji
+            var grad = await Context.Gradovi.FindAsync(IDGrada);
+
+            //Provera postojanja grada
+            if (grad == null)
+            {
+                return NotFound($"Grad sa ID ({IDGrada}) nije pronadjen.");
+            }
+            else
+            {
+                //proveravamo da li sada grad postoji u tabeli Restorani (Malo vise ugnjezden upit)
+                var restorani = await Context.Restorani.Where(p => p.grad==grad)
+                .Select(r => new
+                {
+                   r.Naziv,
+                   r.BrojOcena,
+                   r.ProsecnaOcena,
+                   r.TipHrane,
+                   r.ZbirOcena 
+                }).ToListAsync();
+
+                //Proveravamo da li je promenjiva restorani ima bilo koga u njemu da vidimo da li nesto moze da vrati
+                if (restorani.Count() == 0)
+                {
+                    return NotFound($"Ni jedan restoran se ne nalazi u {grad.Naziv}");
+                }
+                else
+                {
+                    return Ok(restorani);
+                }
+
+            }
+        }catch(Exception ex)
+        {
+            return StatusCode(500, "Problem sa bazom: "+ ex.Message);
+        }
+    }
 ```
 
 8. Testiranje servera, i trazenje/primanje zahteva od klijenta
@@ -328,3 +373,38 @@ csharp
 var grad = await Context.Gradovi.FindAsync(idGrada);
 
 Dakle, i FindAsync(id) i .Where(s => s.ID == id).FirstOrDefaultAsync() su 100% dozvoljeni i traženi na ispitu, jer pretragu radi baza, a ne C# memorija!
+
+
+# Za svesku LINQ komande
+U SQL-u pišeš: SELECT 
+→
+→ FROM 
+→
+→ WHERE
+U LINQ-u pišeš redosledom kako razmišljaš:
+👉 KOG TRAŽIM (FROM) 
+→
+→ KOJI SU USLOVI (WHERE) 
+→
+→ ŠTA OD NJIH UZIMAM (SELECT)
+
+| SQL | C# (LINQ) | Šta znači? |
+|              --- |        --- |                --- |
+| `FROM Restorani` | `Context.Restorani` | Iz koje tabele krećem |
+| `WHERE ...` | `.Where(r => ...)` | Koji redovi me zanimaju (filter) |
+| `SELECT Naziv, Tip` | `.Select(r => new { r.Naziv, r.Tip })` | Koje kolone hoću da vratim |
+| `ORDER BY Cena DESC` | `.OrderByDescending(r => r.Cena)` | Sortiranje |
+| `LIMIT 5` / `TOP 5` | `.Take(5)` | Uzmi samo prvih 5 |
+| `JOIN Gradovi` | Nema JOIN-a! Samo staviš tačku: `r.grad.Naziv` | EF Core sam u pozadini pravi SQL JOIN! |
+| (Kraj upita) | `await ... .ToListAsync()` | Pošalji upit bazi i daj mi listu! |
+
+SQL:
+sql
+SELECT * FROM Restorani 
+WHERE TipHrane = 'Italijanska';
+
+LINQ:
+csharp
+var rezultat = await Context.Restorani
+    .Where(r => r.TipHrane == "Italijanska")
+    .ToListAsync();
