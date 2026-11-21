@@ -45,13 +45,7 @@ public class RestoranController : ControllerBase
             return StatusCode(500, "Desila se greska sa bazom " + ex.Message);
         }
     }
-    /*
-    #### 3. Prikaz restorana za odabrani grad (`GET`)
-    - Za prosleđeni `idGrada` vratiti listu svih restorana u tom gradu.
-    - **Važno:** Vratiti samo osnovne podatke za svaki restoran: `ID`, `Naziv`, `TipHrane` i `ProsecnaOcena` 
-    (koristiti projekciju `.Select(...)` kako ne bi povlačio nepotrebne podatke i izbegao ciklične reference).
-    */
-
+ 
     [HttpGet("PrikazRestoranaZaGrad/{IDGrada}")]
     public async Task<ActionResult> PrikazRestoranaZaGrad(int IDGrada)
     {
@@ -95,4 +89,41 @@ public class RestoranController : ControllerBase
         }
     }
 
+    /*
+    #### 4. Ocenjivanje restorana (`PUT`)
+    - Korisnik prosleđuje `idRestorana` i ocenu (vrednost od 1 do 5).
+    - Proveriti validnost unete ocene (mora biti između 1 i 5).
+    - Proveriti da li restoran postoji u bazi.
+    - Ažurirati statistiku restorana: uvećati `ZbirOcena` za unetu ocenu, i uvećati `BrojOcena` za 1.
+    - Snimiti izmene u bazu i vratiti poruku sa novom prosečnom ocenom tog restorana.*/
+
+    [HttpPut("OcenjivanjeRestorana/{IDRestorana}/{DataOcena}")]
+    public async Task<ActionResult> OcenjivanjeRestorana(int IDRestorana, int DataOcena)
+    {
+        //Provera ocene
+        if(DataOcena>5 && DataOcena < 1)
+        {
+            return BadRequest("Pogresno unesena ocena.");
+        }
+        
+        try
+        {
+            var restoran = await Context.Restorani.FindAsync(IDRestorana);
+            //provera da li restoran postoji u bazi
+            if (restoran == null){
+                return NotFound($"Restoran sa id-jem: {IDRestorana} ne postoji!");
+            }
+            else{
+                restoran.BrojOcena++;
+                restoran.ZbirOcena+=DataOcena;
+                
+                await Context.Restorani.SaveChangesAsync();
+
+                return Ok();
+            }
+        }catch(Exception ex)
+        {
+            return StatusCode(500,"Greska sa bazom "+ ex.Message);
+        }
+    }
 }
