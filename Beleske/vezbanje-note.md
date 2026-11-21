@@ -84,6 +84,9 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
         
         [JsonIgnore]
         public Grad grad{get;set;}
+
+        //U Grad.cs se dodaje ? pored liste da označiš da je to polje opciono (može biti null pri unosu):
+        public List<Restorani>? Restorani { get; set; } 
 ```
 
 
@@ -301,6 +304,30 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
             return StatusCode(500, "Problem sa bazom: "+ ex.Message);
         }
     }
+
+
+            //Provera da li grad postoji pre nego sto budemo trazili iz njega restorane
+            var grad = await Context.Gradovi.FindAsync(idGrada);
+            if (grad == null)
+            {
+                return NotFound($"Grad sa ovim id {idGrada}, nije pronadjen.");
+            }
+            else
+            {
+                // za [NotMapped] stvari koje ne cuvamo u bazi, ne mogu direktno da izvacim nesto direktno vec ponovo racunam rucno
+                // znaci NE ovako: var restorani = await Context.Restorani.Where(p => p.grad==grad && p.ProsecnaOcena>=minOcena).ToListAsync();
+                var restorani = await Context.Restorani.Where(p => p.grad.ID == idGrada && p.BrojOcena > 0 && (p.ZbirOcena / p.BrojOcena) >= minOcena).ToListAsync();
+
+                //provera da li postoji neki restoran u tom gradu da zadovoljava uslov
+                if (restorani.Count() == 0)
+                {
+                    return NotFound("Ne postoji nijedan restoran koji zadovoljava kriterijum!");
+                }
+                else
+                {
+                    return Ok(restorani);
+                }  
+            }
 ```
 
 8. Testiranje servera, i trazenje/primanje zahteva od klijenta

@@ -1,6 +1,37 @@
-@RestoraniAI_HostAddress = http://localhost:5183
+@RestoraniAI_HostAddress = https://localhost:7000
 
-GET {{RestoraniAI_HostAddress}}/weatherforecast/
-Accept: application/json
+### Dodavanje grada
+POST {{RestoraniAI_HostAddress}}/Grad/DodavanjeGrada
+Content-Type: application/json
 
-###
+{
+    "Naziv": "Nis",
+    "BrojStanovnika": 260000
+}
+
+
+/*
+ovo mi ostalo da uradim
+Korak 2: Dodaj restorane u te gradove (POST na /Restoran/DodajRestoran/{idGrada})
+U Niš (ID grada = 1):
+Naziv: Stara Srbija, Tip hrane: Nacionalna kuhinja (dobiće ID = 1)
+Naziv: Night and Day, Tip hrane: Brza hrana (dobiće ID = 2)
+U Beograd (ID grada = 2):
+3. Naziv: Tri Šešira, Tip hrane: Tradicionalna (dobiće ID = 3)
+Korak 3: Proveri restorane za grad Niš (GET na /Restoran/PrikazRestoranaZaGrad/1)
+Pošalji zahtev sa brojem 1 u URL-u.
+Šta treba da vidiš: Prikazaće ti "Staru Srbiju" i "Night and Day" sa prosečnom ocenom 0 (jer ih još niko nije ocenio).
+Korak 4: Oceni restorane (PUT na /Restoran/OcenjivanjeRestorana/{IDRestorana}/{ocena})
+
+Hajde da simuliramo goste:
+
+Za restoran 1 (Stara Srbija) pošalji ocenu 5 
+→
+→ Prosek postaje: 5.0
+Za restoran 1 (Stara Srbija) pošalji još jednu ocenu 4 
+→
+→ Prosek postaje: 4.5
+Za restoran 2 (Night and Day) pošalji ocenu 3 
+→
+→ Prosek postaje: 3.0
+*/
