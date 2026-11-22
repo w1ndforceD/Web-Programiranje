@@ -1,0 +1,6 @@
+@Kolokvijum_Aerodromi_HostAddress = http://localhost:5117
+
+GET {{Kolokvijum_Aerodromi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
