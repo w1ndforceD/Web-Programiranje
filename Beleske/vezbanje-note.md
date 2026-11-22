@@ -146,12 +146,14 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 - Primenimo migraciju (pravi bazu na disku)
 **"dotnet ef database update"** , ovo radi da EF stavara fajl Studenti.db a unutar njega tabelu Studenti.
 
-7. Korak da napunimo StudentController.cs
+7. Korak da napunimo StudentController.cs (ovde pisemo metode akcije kotrolera, obradjuju Http zahteve)
 
 - Na vrh treba dodamo 
 [Route("[controller]")] ili [Route("Predmet")]
 [ApiController]
-[Route("[controller]")]
+
+[Route("[controller]")], ako ipak izaberemo ovo onda na vrhu http upita upisujemo ako se zove AutoController /Auto/ImeMetode
+[Route("Predmet")], ako ovo samo ime kaze da ce biti /Predmet/ImeMetode
 
 - Trebaju nam [HttpPost] i 2 [HttpGet] metode
 ```C#
@@ -330,11 +332,11 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
             }
 ```
 
-8. Testiranje servera, i trazenje/primanje zahteva od klijenta
+8. Testiranje servera, i trazenje/primanje zahteva od klijenta (Pisem Http zahteve, rute i pozivam API )
 ```Bash
 @vezbanje_HostAddress = https://localhost:7000 ### ovo treba generalno da se doda http(s) i 7000
 
-### 1. Dodaj studenta (POST)
+### 1. Dodaj studenta (POST) 
 POST {{vezbanje_HostAddress}}/Student/DodajStudenta ### /Student je kontroler jer kod kontroler stavimo gore [Route("Student")] i u StudentController.cs
 Content-Type: application/json
 ### i ovde obavezno razmak
@@ -345,7 +347,7 @@ Content-Type: application/json
   "prosek": 8.75
 }
 
-###
+### dosta bitna stvar, koristimo 3 # kada imamo dosta requestova pa da se oni nebi pomesali napravili gresku razdvajamo ih tako
 
 ### 2. Preuzmi sve studente (GET)
 GET {{vezbanje_HostAddress}}/Student/PreuzmiStudente

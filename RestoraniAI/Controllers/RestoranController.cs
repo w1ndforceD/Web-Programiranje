@@ -124,7 +124,7 @@ public class RestoranController : ControllerBase
     ili jednaka od tražene vrednosti.
     - Pretragu izvršiti na nivou baze podataka.*/
 
-    [HttpGet("PretragaRestorana")]
+    [HttpGet("PretragaRestorana/{idGrada}/{minOcena}")]
     public async Task<ActionResult> PretragaRestorana(int idGrada, int minOcena)
     {
         if (minOcena < 1)

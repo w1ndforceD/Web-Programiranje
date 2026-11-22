@@ -22,5 +22,5 @@ public class Restorani
     }   
 
     [JsonIgnore]
-    public Grad grad{get;set;}
+    public Grad? grad{get;set;}
 }

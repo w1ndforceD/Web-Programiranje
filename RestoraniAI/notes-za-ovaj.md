@@ -95,3 +95,5 @@ Napisati Web API aplikaciju koja omogućava evidenciju gradova i restorana koji 
    - [HttpGet("PretragaRestorana")] za RestoranController.cs, time sam zavrsio ceo deo za kontrolere
 
 10) bitna stvar koju sam zaboravio a poceo da pisem Http zahteve, zaboravio sam da napisem i da prepravim zaglavlje http -> https , 5432 -> 7000
+
+11) napisao sve zahteve u .http fajl

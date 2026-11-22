@@ -54,7 +54,7 @@ namespace RestoraniAI.Migrations
                     b.Property<double>("ZbirOcena")
                         .HasColumnType("REAL");
 
-                    b.Property<int>("gradID")
+                    b.Property<int?>("gradID")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("ID");
@@ -68,9 +68,7 @@ namespace RestoraniAI.Migrations
                 {
                     b.HasOne("RestoraniAI.models.Grad", "grad")
                         .WithMany("Restorani")
-                        .HasForeignKey("gradID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("gradID");
 
                     b.Navigation("grad");
                 });
