@@ -25,3 +25,19 @@ osnovu aerodroma sa kog je poletela.
 5. Računanje prosečne dužine leta između dva zadata aerodroma
 
 # Notes dok radim
+
+1) Dodati paketi za rad
+    - dotnet add package Microsoft.EntityFramework.Design --version 10.0.0.15
+    - dotnet add package Microsoft.EntityFramework.Sqlite --version 10.0.0.15
+
+2) Izmenjen *launchSettings.json*
+
+3) Izmenjen *Kolokvijum_Aerodromi.http*
+
+4) Napravljen *Implicit.cs* i dodati global using
+
+5) Napravljen Models folder sa Aerodrom.cs, Let.cs, Letelica.cs i *DbContext.cs*
+
+6) Prepravljen *appsettings.json* **(Pogresio sam bio kada sam pisao, treba "BazaCS": "Data Source=Baza.db")**
+
+7) Prepravljen Program.cs nisam ga zavrsio ostalo za kuci

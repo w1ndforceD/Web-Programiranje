@@ -1,4 +1,4 @@
-# vezbanje-note
+e# vezbanje-note
 # Da bismo napravili projekat trebamo da otkucamo:
 
 1. "dotnet create webapi/app" - (Mozemo da stavimo -o pa posle o cemo da imenujemo folder)
@@ -87,6 +87,10 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 
         //U Grad.cs se dodaje ? pored liste da označiš da je to polje opciono (može biti null pri unosu):
         public List<Restorani>? Restorani { get; set; } 
+
+        //Kada recimo zadatak kaze da moze npr neki string da ima najvise 3 karaktera koritimo ovako nesto
+        [StringLenght(3)]
+        public required string Kod {get; set;}
 ```
 
 
