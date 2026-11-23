@@ -2,7 +2,7 @@ namespace Kolokvijum_Aerodromi.Models;
 
 public class Letelica
 {
-     [Key]
+    [Key]
     public int ID {get; set;}
     public required string Naziv{get;set;}
     public required int BrojPutnika{get;set;}

@@ -1,3 +1,5 @@
+using System.Security.Cryptography.X509Certificates;
+
 namespace Kolokvijum_Aerodromi.Controllers;
 
 [Route("[controller]")]
@@ -47,6 +49,77 @@ public class LetController : ControllerBase
         }catch(Exception ex)
         {
             return StatusCode(500, "Greska "+ ex.Message);
+        }
+    }
+
+    //Pronalaženje informacija o letu sa podacima o aerodromima i letelici na osnovu aerodroma sa kog je poletela.
+    [HttpGet("LetInfo")]
+    public async Task<ActionResult> LetInfo(int IDPolaznogAerodroma)
+    {
+        try
+        {
+            var polazniAerodrom = await Context.Aerodromi.FindAsync(IDPolaznogAerodroma);
+ 
+            //provera da li postoji polazni aerodrom
+            if (polazniAerodrom == null)
+            {
+                return NotFound("Nije nadjen polazni aerodrom.");
+            }
+
+            var letovi = await Context.Letovi
+            .Where(p=> p.PolazniAerodrom==polazniAerodrom )
+            .Select(p=> new
+            {
+                LetID=p.ID,
+                p.BrojPutnika,
+                p.DatumPoletanja,
+                p.DatumSletanja,
+                p.Naziv,
+                PolazniAerodrom = new
+                {
+                    PolazniAerodormID = p.PolazniAerodrom.ID,
+                    p.PolazniAerodrom.Naziv,
+                    p.PolazniAerodrom.Kod,
+                    p.PolazniAerodrom.Lokacija,
+                    p.PolazniAerodrom.KapacitetPutnika,
+                    p.PolazniAerodrom.DolazniLetovi,
+                    p.PolazniAerodrom.OdlazniLetovi,
+                },
+                OdredisniAerodrom = new
+                {
+                    OdredistniAerodromId = p.OdredisniAerodrom.ID,
+                    p.OdredisniAerodrom.Naziv,
+                    p.OdredisniAerodrom.Kod,
+                    p.OdredisniAerodrom.Lokacija,
+                    p.OdredisniAerodrom.KapacitetPutnika,
+                    p.OdredisniAerodrom.DolazniLetovi,
+                    p.OdredisniAerodrom.OdlazniLetovi,
+                },
+                
+                Letelica = new
+                {
+                    BrojLetelice = p.Letelica.ID,
+                    p.Letelica.Naziv,
+                    p.Letelica.BrojClanaPosade,
+                    p.Letelica.BrojMotora,
+                    KapacitetLetelice= p.Letelica.BrojPutnika
+                }
+                
+            }).ToListAsync();
+
+            //cista provera
+            if (letovi.Count() == 0)
+            {
+                return NotFound("Nisu nadjeni letovi!");
+            }
+            
+
+            return Ok(letovi);
+
+            
+        }catch(Exception ex)
+        {
+            return StatusCode(500, "Greska: " + ex.Message);
         }
     }
 }

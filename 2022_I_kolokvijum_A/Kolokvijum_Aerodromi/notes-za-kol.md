@@ -38,6 +38,7 @@ osnovu aerodroma sa kog je poletela.
 
 6) Prepravljen *appsettings.json* **(Pogresio sam bio kada sam pisao, treba "BazaCS": "Data Source=Baza.db")**
 
-7) Prepravljen Program.cs *(Pogresio sam za connection string dok sam pisao)*
+7) Prepravljen *Program.cs* *(Pogresio sam za connection string dok sam pisao)*
 
-8) 
+8) Napravljeni *AerodromController.cs* , *LetController.cs* i *LetelicaController.cs* i popunjeni.
+
