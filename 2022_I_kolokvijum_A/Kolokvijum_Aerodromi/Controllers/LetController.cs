@@ -53,7 +53,7 @@ public class LetController : ControllerBase
     }
 
     //Pronalaženje informacija o letu sa podacima o aerodromima i letelici na osnovu aerodroma sa kog je poletela.
-    [HttpGet("LetInfo")]
+    [HttpGet("LetInfo/{IDPolaznogAerodroma}")]
     public async Task<ActionResult> LetInfo(int IDPolaznogAerodroma)
     {
         try
@@ -82,8 +82,7 @@ public class LetController : ControllerBase
                     p.PolazniAerodrom.Kod,
                     p.PolazniAerodrom.Lokacija,
                     p.PolazniAerodrom.KapacitetPutnika,
-                    p.PolazniAerodrom.DolazniLetovi,
-                    p.PolazniAerodrom.OdlazniLetovi,
+                    
                 },
                 OdredisniAerodrom = new
                 {
@@ -92,8 +91,7 @@ public class LetController : ControllerBase
                     p.OdredisniAerodrom.Kod,
                     p.OdredisniAerodrom.Lokacija,
                     p.OdredisniAerodrom.KapacitetPutnika,
-                    p.OdredisniAerodrom.DolazniLetovi,
-                    p.OdredisniAerodrom.OdlazniLetovi,
+                    
                 },
                 
                 Letelica = new

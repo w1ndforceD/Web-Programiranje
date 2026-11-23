@@ -20,7 +20,7 @@ bazu podataka. U kontroleru napisati metode za:
 2. Dodavanje letelice u bazu podataka. [✓]
 3. Dodavanje leta sa svim potrebnim informacijama o aerodromima i letelicama u bazu podataka.[✓]
 4. Pronalaženje informacija o letu sa podacima o aerodromima i letelici na
-osnovu aerodroma sa kog je poletela.
+osnovu aerodroma sa kog je poletela.[✓]
 5. Računanje prosečne dužine leta između dva zadata aerodroma
 
 # Notes dok radim
