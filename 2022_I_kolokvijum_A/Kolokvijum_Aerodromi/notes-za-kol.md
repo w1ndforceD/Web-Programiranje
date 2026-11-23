@@ -21,7 +21,7 @@ bazu podataka. U kontroleru napisati metode za:
 3. Dodavanje leta sa svim potrebnim informacijama o aerodromima i letelicama u bazu podataka.[✓]
 4. Pronalaženje informacija o letu sa podacima o aerodromima i letelici na
 osnovu aerodroma sa kog je poletela.[✓]
-5. Računanje prosečne dužine leta između dva zadata aerodroma
+5. Računanje prosečne dužine leta između dva zadata aerodroma [✓]
 
 # Notes dok radim
 1) Dodati paketi za rad
@@ -42,3 +42,4 @@ osnovu aerodroma sa kog je poletela.[✓]
 
 8) Napravljeni *AerodromController.cs* , *LetController.cs* i *LetelicaController.cs* i popunjeni.
 
+9) Popunjen .http fajl

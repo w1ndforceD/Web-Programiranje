@@ -1,6 +1,84 @@
 @Kolokvijum_Aerodromi_HostAddress = https://localhost:7000
 
-GET {{Kolokvijum_Aerodromi_HostAddress}}/weatherforecast/
-Accept: application/json
 
 ###
+POST {{Kolokvijum_Aerodromi_HostAddress}}/DodajAerodrom
+Content-Type: application/json
+
+{
+    "Naziv": "Nikola Tesla",
+    "Kod" : "BEG",
+    "Lokacija" : "Beograd",
+    ""
+}
+
+
+/*
+
+1. Aerodromi (trebaće ti bar 2-3 komada)
+
+Aerodrom 1 (Beograd):
+
+Naziv: "Nikola Tesla"
+Kod: "BEG" (pazi na dužinu od 3 karaktera)
+Lokacija: "Beograd"
+KapacitetMogucihLetelica: 50
+KapacitetPutnika: 10000
+
+Aerodrom 2 (Niš):
+
+Naziv: "Konstantin Veliki"
+Kod: "INI"
+Lokacija: "Nis"
+KapacitetMogucihLetelica: 15
+KapacitetPutnika: 2000
+
+Aerodrom 3 (Pariz):
+
+Naziv: "Charles de Gaulle"
+Kod: "CDG"
+Lokacija: "Pariz"
+KapacitetMogucihLetelica: 120
+KapacitetPutnika: 30000
+2. Letelice (bar 2 sa različitim kapacitetima za test validacije)
+
+Letelica 1 (Manji avion):
+
+Naziv: "ATR 72"
+BrojPutnika: 70
+BrojClanaPosade: 4
+BrojMotora: 2
+
+Letelica 2 (Veći avion):
+
+Naziv: "Airbus A320"
+BrojPutnika: 180
+BrojClanaPosade: 6
+BrojMotora: 2
+3. Letovi (za testiranje dodavanja i kalkulacije dužine)
+
+Let 1 (BEG -> CDG, uspešan let):
+
+Naziv: "JU 310"
+BrojPutnika: 150 (odgovara za Airbus A320 jer je kapacitet 180)
+DatumPoletanja: "2024-05-10T06:30:00"
+DatumSletanja: "2024-05-10T09:15:00" (trajanje: 2h 45min = 165 min)
+Relacija: Polazni = Beograd, Odredišni = Pariz, Avion = Airbus A320
+
+Let 2 (BEG -> CDG, drugi let za prosek dužine):
+
+Naziv: "JU 314"
+BrojPutnika: 160
+DatumPoletanja: "2024-05-11T17:00:00"
+DatumSletanja: "2024-05-11T19:30:00" (trajanje: 2h 30min = 150 min)
+Relacija: Polazni = Beograd, Odredišni = Pariz, Avion = Airbus A320
+Napomena za prosek: Između Beograda i Pariza prosek će ti biti (165 + 150) / 2 = 157.5 minuta!
+
+Let 3 (Test validacije - PREMAŠEN KAPACITET):
+
+Naziv: "JU 100"
+BrojPutnika: 85
+DatumPoletanja: "2024-05-12T10:00:00"
+DatumSletanja: "2024-05-12T10:45:00"
+Relacija: Polazni = Niš, Odredišni = Beograd, Avion = ATR 72 (kapacitet mu je samo 70, ovde očekuješ BadRequest 400!)
+*/
