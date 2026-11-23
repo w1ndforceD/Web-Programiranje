@@ -16,16 +16,14 @@ potrebno je zapamtiti i vreme poletanja i sletanja.
 Kreirati model neophodan za rad opisane aplikacije, migracije i praznu
 bazu podataka. U kontroleru napisati metode za:
 
-1. Dodavanje aerodroma u bazu podataka.
-2. Dodavanje letelice u bazu podataka.
-3. Dodavanje leta sa svim potrebnim informacijama o aerodromima i
-letelicama u bazu podataka.
+1. Dodavanje aerodroma u bazu podataka. [✓]
+2. Dodavanje letelice u bazu podataka. [✓]
+3. Dodavanje leta sa svim potrebnim informacijama o aerodromima i letelicama u bazu podataka.[✓]
 4. Pronalaženje informacija o letu sa podacima o aerodromima i letelici na
 osnovu aerodroma sa kog je poletela.
 5. Računanje prosečne dužine leta između dva zadata aerodroma
 
 # Notes dok radim
-
 1) Dodati paketi za rad
     - dotnet add package Microsoft.EntityFramework.Design --version 10.0.0.15
     - dotnet add package Microsoft.EntityFramework.Sqlite --version 10.0.0.15
@@ -36,8 +34,10 @@ osnovu aerodroma sa kog je poletela.
 
 4) Napravljen *Implicit.cs* i dodati global using
 
-5) Napravljen Models folder sa Aerodrom.cs, Let.cs, Letelica.cs i *DbContext.cs*
+5) Napravljen Models folder sa *Aerodrom.cs*, *Let.cs*, *Letelica.cs* i *DbContext.cs*
 
 6) Prepravljen *appsettings.json* **(Pogresio sam bio kada sam pisao, treba "BazaCS": "Data Source=Baza.db")**
 
-7) Prepravljen Program.cs nisam ga zavrsio ostalo za kuci
+7) Prepravljen Program.cs *(Pogresio sam za connection string dok sam pisao)*
+
+8) 

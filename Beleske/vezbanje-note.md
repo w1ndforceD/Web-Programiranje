@@ -159,6 +159,8 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 [Route("[controller]")], ako ipak izaberemo ovo onda na vrhu http upita upisujemo ako se zove AutoController /Auto/ImeMetode
 [Route("Predmet")], ako ovo samo ime kaze da ce biti /Predmet/ImeMetode
 
+[InverseProperty("OdredisniAerodrom")], dve klase imaju više od jedne veze između sebe, pa EF ne zna koje navigation propertije da upari.
+
 - Trebaju nam [HttpPost] i 2 [HttpGet] metode
 ```C#
     public StudentContext Context {get;set;}
