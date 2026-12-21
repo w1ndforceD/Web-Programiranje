@@ -1,0 +1,1 @@
+namespace kolokvijum_Bolnica.Controllers;

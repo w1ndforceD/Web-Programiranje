@@ -1,0 +1,6 @@
+@kolokvijum_Bolnica_HostAddress = http://localhost:5186
+
+GET {{kolokvijum_Bolnica_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
