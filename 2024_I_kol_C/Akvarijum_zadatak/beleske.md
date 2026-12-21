@@ -1,0 +1,8 @@
+- Dodali smo paketi
+- launchSettings.json
+- Dodali smo implicit.cs sa usingima
+- Dodali smo folder Models i folder Controllers
+- Dodali smo klase u Models i DbContext
+- Prepravili smo Program.cs
+- Prepravili smo appsettigns.json
+- 

@@ -1,0 +1,6 @@
+@Akvarijum_zadatak_HostAddress = https://localhost:7000
+
+GET {{Akvarijum_zadatak_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
