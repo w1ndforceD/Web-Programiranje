@@ -1,0 +1,6 @@
+@Beleske_HostAddress = http://localhost:5230
+
+GET {{Beleske_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
