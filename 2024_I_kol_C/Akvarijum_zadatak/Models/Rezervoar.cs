@@ -12,6 +12,6 @@ public class Rezervoar{
     public required double Temperatura  {get;set;}
     public DateTime DatumPoslednjegCiscenja {get;set;}
     public int? FrekvencijaCiscenja {get;set;}
-
-    //nedovrseno 
+    public int Kapacitet{get;set;}
+    public int Brojtrenriba{get;set;}=0;
 }
