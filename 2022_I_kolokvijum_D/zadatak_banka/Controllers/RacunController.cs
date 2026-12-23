@@ -2,11 +2,11 @@ namespace WebTemplate.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class IspitController : ControllerBase
+public class RacunController : ControllerBase
 {
     public IspitContext Context { get; set; }
 
-    public IspitController(IspitContext context)
+    public RacunController(IspitContext context)
     {
         Context = context;
     }

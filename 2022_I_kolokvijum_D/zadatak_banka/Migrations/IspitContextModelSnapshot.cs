@@ -64,7 +64,7 @@ namespace WebTemplate.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("Klijent");
+                    b.ToTable("KlijentTB");
                 });
 
             modelBuilder.Entity("zadatak_banka.Models.Racun", b =>
@@ -94,7 +94,7 @@ namespace WebTemplate.Migrations
 
                     b.HasIndex("klijentID");
 
-                    b.ToTable("Racun");
+                    b.ToTable("RacunTB");
                 });
 
             modelBuilder.Entity("zadatak_banka.Models.Racun", b =>
