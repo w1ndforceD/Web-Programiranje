@@ -91,6 +91,14 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
         //Kada recimo zadatak kaze da moze npr neki string da ima najvise 3 karaktera koritimo ovako nesto
         [StringLenght(3)]
         public required string Kod {get; set;}
+
+        //Fazon vrv ne mora ali lepo (dozvoljava + za npr +381)
+        [Phone]
+        public int brojTelefona {get;set;}
+
+        //da provreva da su samo stringovi isto nepotrebno 
+        [RegularExpression(@"^\D+$", ErrorMessage = "Cifre nisu dozvoljene.")]
+public string Ime { get; set; }
 ```
 
 

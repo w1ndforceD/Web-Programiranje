@@ -11,5 +11,6 @@ Content-Type: application/json
     "Naziv" : "Rosa :)",
     "Indetifikator" : "1234567891234",
     "DatumProizvodnje" : "12/20/2010",
-    "DatumProizvodnje" : "12/20/2020",
+    "RokTrajanja" : "12/20/2020",
+    
 }
