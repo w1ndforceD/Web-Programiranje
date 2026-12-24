@@ -1,4 +1,3 @@
-e# vezbanje-note
 # Da bismo napravili projekat trebamo da otkucamo:
 
 1. "dotnet create webapi/app" - (Mozemo da stavimo -o pa posle o cemo da imenujemo folder)
@@ -94,11 +93,11 @@ global using System.Text.Json.Serialization;// ovo je za [JsonIgnore] (da JSON n
 
         //Fazon vrv ne mora ali lepo (dozvoljava + za npr +381)
         [Phone]
-        public int brojTelefona {get;set;}
+        public string brojTelefona {get;set;}
 
         //da provreva da su samo stringovi isto nepotrebno 
         [RegularExpression(@"^\D+$", ErrorMessage = "Cifre nisu dozvoljene.")]
-public string Ime { get; set; }
+        public string Ime { get; set; }
 ```
 
 
