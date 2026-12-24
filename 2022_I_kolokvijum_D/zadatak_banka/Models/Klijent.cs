@@ -9,7 +9,7 @@ public class Klijent
     public required string Prezime {get;set;}
     public required DateTime DatumRodjenja{get;set;}
     [Phone]
-    public int brojTelefona {get;set;}
+    public required string brojTelefona {get;set;}
 
     [JsonIgnore]
     public List<Racun>? Racuni {get;set;}

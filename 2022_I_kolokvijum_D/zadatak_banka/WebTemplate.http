@@ -9,4 +9,112 @@ GET {{WebTemplate}}/Ispit
 Accept: application/json
 Content-Type: application/json
 
-###
+
+
+### Prva banka
+POST {{WebTemplate}}/Banka/DodajBanku
+Content-Type: application/json
+
+{
+    "naziv": "Postanska-Stedionica",
+    "lokacija": "Bulevar 23",
+    "brojTelefona": "+381645014833",
+    "brojZaposlenih": 50
+}
+
+### Druga banka
+POST {{WebTemplate}}/Banka/DodajBanku
+Content-Type: application/json
+
+{
+    "naziv": "Unicredit Bank",
+    "lokacija": "Knjazevacka 37",
+    "brojTelefona": "+381611111111",
+    "brojZaposlenih": 150
+}
+
+### Prvi klijent
+POST {{WebTemplate}}/Klijent/DodajKlijenta
+Content-Type: application/json
+
+{
+    "Ime" : "Petar",
+    "Prezime" : "Petrovic",
+    "DatumRodjenja": "2002-05-15",
+    "brojTelefona": "+3816567678975"
+}
+
+### Drugi klijent
+POST {{WebTemplate}}/Klijent/DodajKlijenta
+Content-Type: application/json
+
+{
+    "Ime" : "Dusan",
+    "Prezime" : "Djordjevic",
+    "DatumRodjenja": "2000-07-05",
+    "brojTelefona": "+3816567655599"
+}
+
+### Treci klijent
+POST {{WebTemplate}}/Klijent/DodajKlijenta
+Content-Type: application/json
+
+{
+    "Ime" : "Petra",
+    "Prezime" : "Djordjevic",
+    "DatumRodjenja": "1990-07-05",
+    "brojTelefona": "+38165667655599"
+}
+
+### Dodavanje racuna klijentu 1
+POST {{WebTemplate}}/Racun/DodajRacun/1/1
+Content-Type: application/json
+
+{
+    "DatumOtvaranjaRacuna": "2025-07-07",
+    "brojRacuna": 123456789,
+    "StanjeNaRacunu": 25000
+}
+
+### Dodavanje racuna klijentu 1
+POST {{WebTemplate}}/Racun/DodajRacun/2/1
+Content-Type: application/json
+
+{
+    "DatumOtvaranjaRacuna": "2025-07-07",
+    "brojRacuna": 123456789,
+    "StanjeNaRacunu": 25000,
+    "KolicinaPodignutogNovca": 0.0
+}
+
+### Dodavanje racuna klijentu 2
+POST {{WebTemplate}}/Racun/DodajRacun/2/2
+Content-Type: application/json
+
+{
+    "DatumOtvaranjaRacuna": "2025-07-07",
+    "brojRacuna": 35672389,
+    "StanjeNaRacunu": 5000,
+    "KolicinaPodignutogNovca": 0.0
+}
+
+### Dodavanje racuna klijentu 3
+POST {{WebTemplate}}/Racun/DodajRacun/2/3
+Content-Type: application/json
+
+{
+    "DatumOtvaranjaRacuna": "2025-07-07",
+    "brojRacuna": 72389,
+    "StanjeNaRacunu": 50000,
+    "KolicinaPodignutogNovca": 0.0
+}
+
+
+### Skidamo drugom klijentu 1000 din
+PUT {{WebTemplate}}/Racun/PromeniStanjeRacuna/35672389/4000.0
+
+### Skidamo trecem kljientu 12000
+PUT {{WebTemplate}}/Racun/PromeniStanjeRacuna/72389/38000.0
+
+### Provera koliko UnicreditBanka ima sredstava 
+GET {{WebTemplate}}/Banka/UkupanKapitalBanke/2

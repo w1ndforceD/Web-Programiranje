@@ -23,8 +23,9 @@ namespace WebTemplate.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("brojTelefona")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("brojTelefona")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("brojZaposlenih")
                         .HasColumnType("INTEGER");
@@ -59,8 +60,9 @@ namespace WebTemplate.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("brojTelefona")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("brojTelefona")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.HasKey("ID");
 
@@ -76,14 +78,17 @@ namespace WebTemplate.Migrations
                     b.Property<DateTime>("DatumOtvaranjaRacuna")
                         .HasColumnType("TEXT");
 
+                    b.Property<decimal>("KolicinaPodignutogNovca")
+                        .HasColumnType("TEXT");
+
                     b.Property<decimal>("StanjeNaRacunu")
                         .HasColumnType("TEXT");
 
                     b.Property<int?>("bankaID")
                         .HasColumnType("INTEGER");
 
-                    b.Property<decimal>("brojRacuna")
-                        .HasColumnType("TEXT");
+                    b.Property<int>("brojRacuna")
+                        .HasColumnType("INTEGER");
 
                     b.Property<int?>("klijentID")
                         .HasColumnType("INTEGER");

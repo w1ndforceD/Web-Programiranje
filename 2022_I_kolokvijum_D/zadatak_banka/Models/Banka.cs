@@ -8,7 +8,7 @@ public class Banka
     public required string lokacija {get;set;}
 
     [Phone]
-    public int brojTelefona {get;set;}
+    public required string brojTelefona { get; set; }
     public int brojZaposlenih {get;set;}
 
     [JsonIgnore]
