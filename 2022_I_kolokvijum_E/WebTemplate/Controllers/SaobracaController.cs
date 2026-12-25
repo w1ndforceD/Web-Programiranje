@@ -64,4 +64,47 @@ public class SaobracaController : ControllerBase
             return StatusCode(500, ex.Message);
         }
     }
+
+    //Računanje ukupne zarade koju je voz imao na relaciji.
+    [HttpGet("UkupnaZarada/{idPolaznogGrada}/{idOdredisnogGrada}/{idVoza}")]
+    public async Task<ActionResult> UkupnaZarada(int idPolaznogGrada, int idOdredisnogGrada, int idVoza)
+    {
+        try
+        {
+          
+
+            //provera da li gradovi postoje
+            var PolazniGrad = await Context.GradoviTB.FindAsync(idPolaznogGrada);
+            if (PolazniGrad == null)
+            {
+                return StatusCode(404, "Polazni grad ne postoji");
+            }
+
+            var OdredisniGrad = await Context.GradoviTB.FindAsync(idOdredisnogGrada);
+            if (OdredisniGrad == null)
+            {
+                return StatusCode(404, "Odredisni grad ne postoji");
+            }
+
+            //provera da li voz sa tim ID-jem postoji
+            var voz = await Context.VozoviTB.FindAsync(idVoza);
+            if (voz == null)
+            {
+                return StatusCode(404, "Voz sa tim id-jem ne postoji");
+            }
+            var linije = await Context.SaobracaTB
+                .Where(p => p.PolazniGrad.ID == idPolaznogGrada && p.OdredisniGrad.ID == idOdredisnogGrada && p.voz.ID == idVoza)
+                .ToListAsync();
+
+            if (linije.Count == 0)
+                return NotFound();
+
+            decimal ukupnaZarada = linije.Sum(l => l.brojPutnika * l.cenaKarte);
+            
+            return Ok(ukupnaZarada);
+        }catch(Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }
