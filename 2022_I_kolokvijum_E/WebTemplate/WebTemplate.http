@@ -1,0 +1,56 @@
+@WebTemplate = https://localhost:7000
+
+# Opis servisa
+GET {{WebTemplate}}/openapi/v1.json
+
+###
+# Promeniti rutu {{WebTemplate}}/Ispit/Metoda...
+GET {{WebTemplate}}/Ispit
+Accept: application/json
+Content-Type: application/json
+
+### 1. Dodaj grad (Niš)
+POST {{WebTemplate}}/Grad/DodajGrad
+Content-Type: application/json
+
+{
+  "naziv": "Nis",
+  "lokacija": "Juzna Srbija",
+  "brojKoloseka": 6,
+  "brojStanovnika": 250000
+}
+
+### 1b. Dodaj grad (Beograd)
+POST {{WebTemplate}}/Grad/DodajGrad
+Content-Type: application/json
+
+{
+  "naziv": "Beograd",
+  "lokacija": "Centralna Srbija",
+  "brojKoloseka": 12,
+  "brojStanovnika": 1400000
+}
+
+### 2. Dodaj voz
+POST {{WebTemplate}}/Voz/DodajVoz
+Content-Type: application/json
+
+{
+  "maxKapacitetPutnika": 200,
+  "datumProizvodnje": "2020-05-15",
+  "maxBrzinaU_kmh": 160,
+  "tezinaUTonama": 45.5
+}
+
+### 3. Dodaj liniju (polazniGradId=1, odredisniGradId=2, vozId=1)
+POST {{WebTemplate}}/Saobraca/DodajLiniju/1/2/1
+Content-Type: application/json
+
+{
+  "brojPutnika": 150,
+  "cenaKarte": 800,
+  "datumKadaJeSaobracao": "2026-12-20"
+}
+
+### 4. Pretraga vozova koji su saobracali iz/u grad sa ID=1
+GET {{WebTemplate}}/Voz/PretragaVozovaKojiSuSaobracaliIz/1
