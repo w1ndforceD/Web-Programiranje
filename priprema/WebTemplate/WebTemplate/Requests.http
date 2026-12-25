@@ -1,0 +1,38 @@
+@BaseUrl = https://localhost:7000
+
+### HTTP Metoda: POST, Kontroler: Materijal, Metoda: DodavanjeMaterijal, Parametri: 
+POST {{BaseUrl}}/Materijal/DodavanjeMaterijal
+Content-Type: application/json
+
+{
+  "sifra": "Sample",
+  "naziv": "Sample",
+  "cena": 68.44,
+  "proizvodjac": "Sample"
+}
+
+### HTTP Metoda: POST, Kontroler: MaterijalNaStovaristu, Metoda: DodavanjeMaterijalaNaStovariste, Parametri: idStovariste, idMaterijal, kolicina, datum
+@idStovariste = 16
+@idMaterijal = 29
+@kolicina = 24
+@datum = 2026-12-25T14:49:35.7658936Z
+
+POST {{BaseUrl}}/MaterijalNaStovaristu/DodavanjeMaterijalaNaStovariste/{{idStovariste}}/{{idMaterijal}}/{{datum}}/{{kolicina}}
+
+
+### HTTP Metoda: POST, Kontroler: Stovariste, Metoda: DodavanjeStovarista, Parametri: 
+POST {{BaseUrl}}/Stovariste/DodavanjeStovarista
+Content-Type: application/json
+
+{
+  "ime": "Sample",
+  "adresaS": "Sample",
+  "brojTelefona": "Sample"
+}
+
+### HTTP Metoda: GET, Kontroler: Stovariste, Metoda: KolicinaSvihMaterijala, Parametri: idStovariste
+@idStovariste2 = 47
+
+GET {{BaseUrl}}/Stovariste/KolicinaSvihMaterijala/{{idStovariste2}}
+
+

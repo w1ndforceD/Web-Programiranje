@@ -1,0 +1,45 @@
+@WebTemplate = https://localhost:7000
+
+# Opis servisa
+GET {{WebTemplate}}/openapi/v1.json
+
+###
+# Promeniti rutu {{WebTemplate}}/Ispit/Metoda...
+GET {{WebTemplate}}/Ispit
+Accept: application/json
+Content-Type: application/json
+
+
+### HTTP Metoda: POST, Kontroler: Materijal, Metoda: DodavanjeMaterijal, Parametri: 
+POST {{WebTemplate}}/Materijal/DodavanjeMaterijal
+Content-Type: application/json
+
+{
+  "sifra": "676767",
+  "naziv": "Drvo",
+  "cena": 91.28,
+  "proizvodjac": "Industija"
+}
+
+### HTTP Metoda: POST, Kontroler: Stovariste, Metoda: DodavanjeStovarista, Parametri: 
+POST {{WebTemplate}}/Stovariste/DodavanjeStovarista
+Content-Type: application/json
+
+{
+  "ime": "Stovariste",
+  "adresaS": "adresa1",
+  "brojTelefona": "+38164554866"
+}
+###
+
+@idStovariste = 1
+@idMaterijal = 1
+@kolicina = 18
+@datum = 2026-12-25T14:34:09.3836276Z
+
+POST {{WebTemplate}}/MaterijalNaStovaristu/DodavanjeMaterijalaNaStovariste/{{idStovariste}}/{{idMaterijal}}/{{datum}}/{{kolicina}}
+
+###
+@idStovariste2 = 1
+
+GET {{{WebTemplate}}}/Stovariste/KolicinaSvihMaterijala/{{idStovariste2}}
