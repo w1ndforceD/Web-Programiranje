@@ -55,11 +55,14 @@ Content-Type: application/json
   "brojTelefona": "+381659783465"
 }
 
-### HTTP Metoda: POST, Kontroler: Zaposlenje, Metoda: ZaposlenjeKuvara, Parametri: idKuvara, idRestorana
-@idKuvara = 1
-@idRestorana = 2
+###
+@idKuvara1 = 1
+@idKuvara2 = 2
+@idRestorana1 = 1
+@idRestorana2 = 2
 
-POST {{WebTemplate}}/Zaposlenje/ZaposlenjeKuvara/{{idKuvara}}/{{idRestorana}}
+### Zaposlenje: kuvar 1 -> restoran 2 (Pomocni Kuvar)
+POST {{WebTemplate}}/Zaposlenje/ZaposlenjeKuvara/{{idKuvara1}}/{{idRestorana2}}
 Content-Type: application/json
 
 {
@@ -68,11 +71,8 @@ Content-Type: application/json
   "pozicija": "Pomocni Kuvar"
 }
 
-### HTTP Metoda: POST, Kontroler: Zaposlenje, Metoda: ZaposlenjeKuvara, Parametri: idKuvara, idRestorana
-@idKuvara = 1
-@idRestorana = 1
-
-POST {{WebTemplate}}/Zaposlenje/ZaposlenjeKuvara/{{idKuvara}}/{{idRestorana}}
+### Zaposlenje: kuvar 1 -> restoran 1 (Glavni Kuvar)
+POST {{WebTemplate}}/Zaposlenje/ZaposlenjeKuvara/{{idKuvara1}}/{{idRestorana1}}
 Content-Type: application/json
 
 {
@@ -81,11 +81,8 @@ Content-Type: application/json
   "pozicija": "Glavni Kuvar"
 }
 
-### HTTP Metoda: POST, Kontroler: Zaposlenje, Metoda: ZaposlenjeKuvara, Parametri: idKuvara, idRestorana
-@idKuvara = 2
-@idRestorana = 1
-
-POST {{WebTemplate}}/Zaposlenje/ZaposlenjeKuvara/{{idKuvara}}/{{idRestorana}}
+### Zaposlenje: kuvar 2 -> restoran 1 (Glavni Kuvar)
+POST {{WebTemplate}}/Zaposlenje/ZaposlenjeKuvara/{{idKuvara2}}/{{idRestorana1}}
 Content-Type: application/json
 
 {
@@ -96,3 +93,6 @@ Content-Type: application/json
 
 ### Plata zaposlenog sa ID=1
 GET {{WebTemplate}}/Kuvar/UkupnaPlataKuvara/1
+
+### Kuvar koji radi u najvise restorana
+GET  {{WebTemplate}}/Kuvar/KuvarKojiRadiUNajviseRestorana

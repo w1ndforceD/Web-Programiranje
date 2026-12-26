@@ -38,7 +38,7 @@ public class ZaposlenjeController : ControllerBase
             .CountAsync();
 
             //Provre da se ne premasi cifra dozvoljenih kuvara
-            if (BrojTrenutnihKuvara == restoran.maksimalanBrKuvara)
+            if (BrojTrenutnihKuvara >= restoran.maksimalanBrKuvara)
             {
                 return StatusCode(409, "Nemoguce je zaposliti kuvara jer resoranu nije potrebno");
             }
@@ -57,4 +57,6 @@ public class ZaposlenjeController : ControllerBase
         }
     }
     
+    
+
 }

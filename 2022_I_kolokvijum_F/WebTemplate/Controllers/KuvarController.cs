@@ -58,4 +58,28 @@ public class KuvarController : ControllerBase
             return StatusCode(500, ex.Message);
         }
     }
+
+    //Pronaći kuvara koji radi u najviše restorana.
+    [HttpGet("KuvarKojiRadiUNajviseRestorana")]
+    public async Task<ActionResult> KuvarKojiRadiUNajviseRestorana()
+    {
+        try
+        {
+            var kuvar = await Context.KuvarTB
+            .Include(p=>p.zaposlenje)
+            .OrderByDescending(p=>p.zaposlenje!.Count())
+            .FirstOrDefaultAsync();
+
+            if(kuvar == null)
+            {
+                return StatusCode(404, "Nije nadjen");
+            }
+
+            return Ok(kuvar);
+        }
+        catch(Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }
