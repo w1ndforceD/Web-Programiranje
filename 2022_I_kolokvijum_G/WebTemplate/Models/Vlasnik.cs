@@ -10,5 +10,5 @@ public class Vlasnik
     public required string mestoRodjenja{get;set;}
 
     [JsonIgnore]
-    public List<Poseduje>? poseduje {get;set;}
+    public List<Poseduje>? poseduje {get;set;} = [];
 }

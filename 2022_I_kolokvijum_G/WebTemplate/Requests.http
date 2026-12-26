@@ -1,2 +1,43 @@
 @BaseUrl = https://localhost:7000
 
+### HTTP Metoda: POST, Kontroler: Nekretnina, Metoda: DodavanjeNekretnine, Parametri: 
+POST {{BaseUrl}}/Nekretnina/DodavanjeNekretnine
+Content-Type: application/json
+
+{
+  "tip": "Sample",
+  "lokacija": "Sample",
+  "brojPredhodnihVlasnika": 86,
+  "vrednost": 14.94
+}
+
+### HTTP Metoda: POST, Kontroler: Poseduje, Metoda: KupovinaNekretnine, Parametri: idVlasnika, idNekretnine
+@idVlasnika = 42
+@idNekretnine = 67
+
+POST {{BaseUrl}}/Poseduje/KupovinaNekretnine?idVlasnika={{idVlasnika}}&idNekretnine={{idNekretnine}}
+Content-Type: application/json
+
+{
+  "datumKupovine": "2026-12-26T15:24:24.2244470Z",
+  "brojUgovora": 84,
+  "isplacenaVrednost": 46.26
+}
+
+### HTTP Metoda: GET, Kontroler: Poseduje, Metoda: SveNekretnineVlanika, Parametri: idVlasnika
+@idVlasnika2 = 67
+
+GET {{BaseUrl}}/Poseduje/SveNekretnineVlanika/{{idVlasnika2}}
+
+
+### HTTP Metoda: POST, Kontroler: Vlasnika, Metoda: DodavanjeVlasnika, Parametri: 
+POST {{BaseUrl}}/Vlasnika/DodavanjeVlasnika
+Content-Type: application/json
+
+{
+  "ime": "Sample",
+  "prezime": "Sample",
+  "datumRodjenja": "2026-12-26T15:24:24.2922092Z",
+  "mestoRodjenja": "Sample"
+}
+
