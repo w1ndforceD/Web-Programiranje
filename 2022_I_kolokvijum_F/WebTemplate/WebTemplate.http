@@ -1,0 +1,98 @@
+@WebTemplate = https://localhost:7000
+
+# Opis servisa
+GET {{WebTemplate}}/openapi/v1.json
+
+###
+# Promeniti rutu {{WebTemplate}}/Ispit/Metoda...
+GET {{WebTemplate}}/Ispit
+Accept: application/json
+Content-Type: application/json
+
+###
+
+### HTTP Metoda: POST, Kontroler: Kuvar, Metoda: DodavanjeKuvara, Parametri: 
+POST {{WebTemplate}}/Kuvar/DodavanjeKuvara
+Content-Type: application/json
+
+{
+  "ime": "Petar",
+  "prezime": "Petrovic",
+  "datumRodjenja": "2000-12-25T22:07:37.5112937Z",
+  "strucnaSprema": "SSS"
+}
+
+### HTTP Metoda: POST, Kontroler: Kuvar, Metoda: DodavanjeKuvara, Parametri: 
+POST {{WebTemplate}}/Kuvar/DodavanjeKuvara
+Content-Type: application/json
+
+{
+  "ime": "Mara",
+  "prezime": "Markovic",
+  "datumRodjenja": "1990-12-25T22:07:37.5112937Z",
+  "strucnaSprema": "Fakultet"
+}
+
+### HTTP Metoda: POST, Kontroler: Restoran, Metoda: DodavanjeRestorana, Parametri: 
+POST {{WebTemplate}}/Restoran/DodavanjeRestorana
+Content-Type: application/json
+
+{
+  "nazivRestorana": "Skadarlija",
+  "maksimalanBrojGostiju": 150,
+  "maksimalanBrKuvara": 10,
+  "brojTelefona": "+381645479657"
+}
+
+### HTTP Metoda: POST, Kontroler: Restoran, Metoda: DodavanjeRestorana, Parametri: 
+POST {{WebTemplate}}/Restoran/DodavanjeRestorana
+Content-Type: application/json
+
+{
+  "nazivRestorana": "Leoni",
+  "maksimalanBrojGostiju": 250,
+  "maksimalanBrKuvara": 20,
+  "brojTelefona": "+381659783465"
+}
+
+### HTTP Metoda: POST, Kontroler: Zaposlenje, Metoda: ZaposlenjeKuvara, Parametri: idKuvara, idRestorana
+@idKuvara = 1
+@idRestorana = 2
+
+POST {{WebTemplate}}/Zaposlenje/ZaposlenjeKuvara/{{idKuvara}}/{{idRestorana}}
+Content-Type: application/json
+
+{
+  "datumZaposlenja": "2022-12-25T22:07:37.5811153Z",
+  "plata": 90000.0,
+  "pozicija": "Pomocni Kuvar"
+}
+
+### HTTP Metoda: POST, Kontroler: Zaposlenje, Metoda: ZaposlenjeKuvara, Parametri: idKuvara, idRestorana
+@idKuvara = 1
+@idRestorana = 1
+
+POST {{WebTemplate}}/Zaposlenje/ZaposlenjeKuvara/{{idKuvara}}/{{idRestorana}}
+Content-Type: application/json
+
+{
+  "datumZaposlenja": "2020-12-25T22:07:37.5811153Z",
+  "plata": 190000.0,
+  "pozicija": "Glavni Kuvar"
+}
+
+### HTTP Metoda: POST, Kontroler: Zaposlenje, Metoda: ZaposlenjeKuvara, Parametri: idKuvara, idRestorana
+@idKuvara = 2
+@idRestorana = 1
+
+POST {{WebTemplate}}/Zaposlenje/ZaposlenjeKuvara/{{idKuvara}}/{{idRestorana}}
+Content-Type: application/json
+
+{
+  "datumZaposlenja": "2010-12-25T22:07:37.5811153Z",
+  "plata": 290000.0,
+  "pozicija": "Glavni Kuvar"
+}
+
+### Plata zaposlenog sa ID=1
+GET {{WebTemplate}}/Kuvar/UkupnaPlataKuvara/1

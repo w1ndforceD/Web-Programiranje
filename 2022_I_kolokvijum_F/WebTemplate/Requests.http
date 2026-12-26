@@ -1,0 +1,37 @@
+@BaseUrl = https://localhost:7000
+
+### HTTP Metoda: POST, Kontroler: Kuvar, Metoda: DodavanjeKuvara, Parametri: 
+POST {{BaseUrl}}/Kuvar/DodavanjeKuvara
+Content-Type: application/json
+
+{
+  "ime": "Sample",
+  "prezime": "Sample",
+  "datumRodjenja": "2026-12-25T22:07:37.5112937Z",
+  "strucnaSprema": "Sample"
+}
+
+### HTTP Metoda: POST, Kontroler: Restoran, Metoda: DodavanjeRestorana, Parametri: 
+POST {{BaseUrl}}/Restoran/DodavanjeRestorana
+Content-Type: application/json
+
+{
+  "nazivRestorana": "Sample",
+  "maksimalanBrojGostiju": 53,
+  "maksimalanBrKuvara": 82,
+  "brojTelefona": "Sample"
+}
+
+### HTTP Metoda: POST, Kontroler: Zaposlenje, Metoda: ZaposlenjeKuvara, Parametri: idKuvara, idRestorana
+@idKuvara = 10
+@idRestorana = 79
+
+POST {{BaseUrl}}/Zaposlenje/ZaposlenjeKuvara/{{idKuvara}}/{{idRestorana}}
+Content-Type: application/json
+
+{
+  "datumZaposlenja": "2026-12-25T22:07:37.5811153Z",
+  "plata": 96.01,
+  "pozicija": "Sample"
+}
+

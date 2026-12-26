@@ -21,6 +21,17 @@ Content-Type: application/json
   "proizvodjac": "Industija"
 }
 
+### HTTP Metoda: POST, Kontroler: Materijal, Metoda: DodavanjeMaterijal, Parametri: 
+POST {{WebTemplate}}/Materijal/DodavanjeMaterijal
+Content-Type: application/json
+
+{
+  "sifra": "686767",
+  "naziv": "metal",
+  "cena": 91.28,
+  "proizvodjac": "Industija"
+}
+
 ### HTTP Metoda: POST, Kontroler: Stovariste, Metoda: DodavanjeStovarista, Parametri: 
 POST {{WebTemplate}}/Stovariste/DodavanjeStovarista
 Content-Type: application/json
@@ -32,6 +43,17 @@ Content-Type: application/json
 }
 ###
 
+### HTTP Metoda: POST, Kontroler: Stovariste, Metoda: DodavanjeStovarista, Parametri: 
+POST {{WebTemplate}}/Stovariste/DodavanjeStovarista
+Content-Type: application/json
+
+{
+  "ime": "Stovariste2",
+  "adresaS": "adresa12",
+  "brojTelefona": "+38164554866"
+}
+###
+
 @idStovariste = 1
 @idMaterijal = 1
 @kolicina = 18
@@ -39,7 +61,15 @@ Content-Type: application/json
 
 POST {{WebTemplate}}/MaterijalNaStovaristu/DodavanjeMaterijalaNaStovariste/{{idStovariste}}/{{idMaterijal}}/{{datum}}/{{kolicina}}
 
+
+###
+@idStovariste = 1
+@idMaterijal = 2
+@kolicina = 67
+@datum = 2026-12-25T14:34:09.3836276Z
+
+POST {{WebTemplate}}/MaterijalNaStovaristu/DodavanjeMaterijalaNaStovariste/{{idStovariste}}/{{idMaterijal}}/{{datum}}/{{kolicina}}
 ###
 @idStovariste2 = 1
 
-GET {{{WebTemplate}}}/Stovariste/KolicinaSvihMaterijala/{{idStovariste2}}
+GET {{WebTemplate}}/Stovariste/KolicinaSvihMaterijala/{{idStovariste2}}
