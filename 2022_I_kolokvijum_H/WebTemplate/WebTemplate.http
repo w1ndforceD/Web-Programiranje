@@ -1,0 +1,106 @@
+@WebTemplate = https://localhost:7000
+
+# Opis servisa
+GET {{WebTemplate}}/openapi/v1.json
+
+###
+# Promeniti rutu {{WebTemplate}}/Ispit/Metoda...
+GET {{WebTemplate}}/Ispit
+Accept: application/json
+Content-Type: application/json
+
+### dodavanje prvog autora
+POST {{WebTemplate}}/Autor/DodavanjeAutora
+Content-Type: application/json
+
+{
+  "ime": "Petar",
+  "prezime": "Petrovic",
+  "datumRodjenja": "1978-12-26T17:19:16.9666804Z",
+  "godinaIzavanjaPrvogAlbuma": 1990
+}
+
+### dodavanje drugog autora
+POST {{WebTemplate}}/Autor/DodavanjeAutora
+Content-Type: application/json
+
+{
+  "ime": "Joca",
+  "prezime": "Jocic",
+  "datumRodjenja": "1970-12-26T17:19:16.9666804Z",
+  "godinaIzavanjaPrvogAlbuma": 1995
+}
+
+### dodavanje prve numere
+POST {{WebTemplate}}/Numera/DodavanjeNumere
+Content-Type: application/json
+
+{
+  "naziv": "Pesma1",
+  "trajanjeUMinutima": 5.8,
+  "zanr": "Metal",
+  "brojUcesnikaUIzvodjenju": 7
+}
+
+### dodavanje druge numere
+POST {{WebTemplate}}/Numera/DodavanjeNumere
+Content-Type: application/json
+
+{
+  "naziv": "Pesma2",
+  "trajanjeUMinutima": 6.8,
+  "zanr": "Metal",
+  "brojUcesnikaUIzvodjenju": 7
+}
+
+### dodavanje trece numere
+POST {{WebTemplate}}/Numera/DodavanjeNumere
+Content-Type: application/json
+
+{
+  "naziv": "Pesma3",
+  "trajanjeUMinutima": 3.8,
+  "zanr": "Folk",
+  "brojUcesnikaUIzvodjenju": 3
+}
+
+
+### Dodavanje numere 1 sa autorom 1
+POST {{WebTemplate}}/Album/DodavanjeAlbuma/1/1
+Content-Type: application/json
+
+{
+  "naziv": "AlbumMETAL",
+  "godinaIzavanja": 1996,
+  "nazivKuceIzdavanja": "MTV"
+}
+
+### Dodavanje numere 2 sa autorom 1
+POST {{WebTemplate}}/Album/DodavanjeAlbuma/1/2
+Content-Type: application/json
+
+{
+  "naziv": "AlbumMETAL",
+  "godinaIzavanja": 1996,
+  "nazivKuceIzdavanja": "MTV"
+}
+
+### Dodavanje numere 3 sa autorom 2
+POST {{WebTemplate}}/Album/DodavanjeAlbuma/2/3
+Content-Type: application/json
+
+{
+  "naziv": "AlbumFolk",
+  "godinaIzavanja": 2000,
+  "nazivKuceIzdavanja": "Grand"
+}
+
+
+### Da li ima autora koji se bave makar 10 godina
+GET {{WebTemplate}}/Autor/SviAutoriMuzikaN/10
+
+### Brisanje albuma 1 (postoji)
+DELETE {{WebTemplate}}/Autor/BrisanjeAlbuma/1
+
+### Brisanje albuma koji ne postoji (treba 404)
+DELETE {{WebTemplate}}/Autor/BrisanjeAlbuma/999

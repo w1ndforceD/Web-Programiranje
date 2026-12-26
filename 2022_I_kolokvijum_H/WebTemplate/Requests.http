@@ -1,0 +1,37 @@
+@BaseUrl = https://localhost:7000
+
+### HTTP Metoda: POST, Kontroler: Album, Metoda: DodavanjeAlbuma, Parametri: idAutora, idNumere
+@idAutora = 62
+@idNumere = 89
+
+POST {{BaseUrl}}/Album/DodavanjeAlbuma/{{idAutora}}/{{idNumere}}
+Content-Type: application/json
+
+{
+  "naziv": "Sample",
+  "godinaIzavanja": 76,
+  "nazivKuceIzdavanja": "Sample"
+}
+
+### HTTP Metoda: POST, Kontroler: Autor, Metoda: DodavanjeAutora, Parametri: 
+POST {{BaseUrl}}/Autor/DodavanjeAutora
+Content-Type: application/json
+
+{
+  "ime": "Sample",
+  "prezime": "Sample",
+  "datumRodjenja": "2026-12-26T17:19:16.9666804Z",
+  "godinaIzavanjaPrvogAlbuma": 44
+}
+
+### HTTP Metoda: POST, Kontroler: Numera, Metoda: DodavanjeNumere, Parametri: 
+POST {{BaseUrl}}/Numera/DodavanjeNumere
+Content-Type: application/json
+
+{
+  "naziv": "Sample",
+  "trajanjeUMinutima": 52.8,
+  "zanr": "Sample",
+  "brojUcesnikaUIzvodjenju": 77
+}
+
