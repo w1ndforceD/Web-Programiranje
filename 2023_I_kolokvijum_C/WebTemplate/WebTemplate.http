@@ -1,0 +1,88 @@
+@BaseUrl = https://localhost:7000
+### 1. Dodavanje ustanove 1
+POST {{BaseUrl}}/Ustanova/DodavanjeUstanove
+Content-Type: application/json
+
+{
+  "naziv": "Elektronski fakultet",
+  "adresa": "Aleksandra Medvedeva 14",
+  "brojTelefona": "+38118529100",
+  "email": "info@elfak.ni.ac.rs"
+}
+
+### 2. Dodavanje ustanove 2
+POST {{BaseUrl}}/Ustanova/DodavanjeUstanove
+Content-Type: application/json
+
+{
+  "naziv": "PMF Nis",
+  "adresa": "Visegradska 33",
+  "brojTelefona": "+38118533015",
+  "email": "info@pmf.ni.ac.rs"
+}
+
+### 3. Dodavanje zaposlenog 1
+POST {{BaseUrl}}/Zaposleni/DodavanjeZaposlenog
+Content-Type: application/json
+
+{
+  "maticniBR": "0101995730011",
+  "ime": "Petar",
+  "prezime": "Petrovic",
+  "datumRodjenja": "1995-01-01T00:00:00Z",
+  "brojTelefona": "+38164111222"
+}
+
+### 4. Dodavanje zaposlenog 2
+POST {{BaseUrl}}/Zaposleni/DodavanjeZaposlenog
+Content-Type: application/json
+
+{
+  "maticniBR": "0202990730022",
+  "ime": "Joca",
+  "prezime": "Jocic",
+  "datumRodjenja": "1990-02-02T00:00:00Z",
+  "brojTelefona": "+38164333444"
+}
+
+### 5. Angazuj zaposlenog 1 u ustanovi 1 (pre 100 dana)
+POST {{BaseUrl}}/Angazovan/Angazuj/1/1
+Content-Type: application/json
+
+{
+  "brojUgovora": 101,
+  "datumPotpisivanjeUgovora": "2026-09-18T00:00:00Z"
+}
+
+### 6. Angazuj zaposlenog 1 u ustanovi 2 (pre 50 dana)
+POST {{BaseUrl}}/Angazovan/Angazuj/1/2
+Content-Type: application/json
+
+{
+  "brojUgovora": 102,
+  "datumPotpisivanjeUgovora": "2026-11-07T00:00:00Z"
+}
+
+### 7. Angazuj zaposlenog 2 samo u ustanovi 1 (pre 10 dana)
+POST {{BaseUrl}}/Angazovan/Angazuj/2/1
+Content-Type: application/json
+
+{
+  "brojUgovora": 103,
+  "datumPotpisivanjeUgovora": "2026-12-17T00:00:00Z"
+}
+
+### 8. Izmena angazovanja 3 (prebaci Jocu iz ustanove 1 u ustanovu 2)
+PUT {{BaseUrl}}/Angazovan/IzmenaAngazovanjaZaposlenog/3/2
+Content-Type: application/json
+
+{
+  "brojUgovora": 203,
+  "datumPotpisivanjeUgovora": "2026-12-01T00:00:00Z"
+}
+
+### 9. Zaposleni koji rade u vise od 1 ustanove od 2026-09-01 (treba da vrati Petra)
+GET {{BaseUrl}}/Angazovan/ZaposleniKojiSuPoceliDaRadeOd/2026-09-01T00:00:00Z
+
+### 10. Ukupan broj radnih dana svih radnika u ustanovi 1
+GET {{BaseUrl}}/Angazovan/UkupanBrojRadnihDanaSvihRadnikaUUstanovi?idUstanove=1

@@ -1,0 +1,61 @@
+@BaseUrl = https://localhost:7000
+
+### HTTP Metoda: POST, Kontroler: Angazovan, Metoda: Angazuj, Parametri: idZaposleni, idUstanova
+@idZaposleni = 53
+@idUstanova = 40
+
+POST {{BaseUrl}}/Angazovan/Angazuj/{{idZaposleni}}/{{idUstanova}}
+Content-Type: application/json
+
+{
+  "brojUgovora": 29,
+  "datumPotpisivanjeUgovora": "2026-12-27T21:24:42.8327178Z"
+}
+
+### HTTP Metoda: PUT, Kontroler: Angazovan, Metoda: IzmenaAngazovanjaZaposlenog, Parametri: idAngazovanja, idNoveUstanove
+@idAngazovanja = 71
+@idNoveUstanove = 69
+
+PUT {{BaseUrl}}/Angazovan/IzmenaAngazovanjaZaposlenog/{{idAngazovanja}}/{{idNoveUstanove}}
+Content-Type: application/json
+
+{
+  "brojUgovora": 20,
+  "datumPotpisivanjeUgovora": "2026-12-27T21:24:42.8464290Z"
+}
+
+### HTTP Metoda: GET, Kontroler: Angazovan, Metoda: ZaposleniKojiSuPoceliDaRadeOd, Parametri: odDatuma
+@odDatuma = 2026-12-27T21:24:42.8464745Z
+
+GET {{BaseUrl}}/Angazovan/ZaposleniKojiSuPoceliDaRadeOd/{{odDatuma}}
+
+
+### HTTP Metoda: GET, Kontroler: Angazovan, Metoda: UkupanBrojRadnihDanaSvihRadnikaUUstanovi, Parametri: idUstanove
+@idUstanove = 27
+
+GET {{BaseUrl}}/Angazovan/UkupanBrojRadnihDanaSvihRadnikaUUstanovi?idUstanove={{idUstanove}}
+
+
+### HTTP Metoda: POST, Kontroler: Ustanova, Metoda: DodavanjeUstanove, Parametri: 
+POST {{BaseUrl}}/Ustanova/DodavanjeUstanove
+Content-Type: application/json
+
+{
+  "naziv": "Sample",
+  "adresa": "Sample",
+  "brojTelefona": "Sample",
+  "email": "Sample"
+}
+
+### HTTP Metoda: POST, Kontroler: Zaposleni, Metoda: DodavanjeZaposlenog, Parametri: 
+POST {{BaseUrl}}/Zaposleni/DodavanjeZaposlenog
+Content-Type: application/json
+
+{
+  "maticniBR": "Sample",
+  "ime": "Sample",
+  "prezime": "Sample",
+  "datumRodjenja": "2026-12-27T21:24:42.9027112Z",
+  "brojTelefona": "Sample"
+}
+
