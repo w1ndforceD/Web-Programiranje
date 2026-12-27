@@ -1,0 +1,166 @@
+@WebTemplate = https://localhost:7000
+
+# Opis servisa
+GET {{WebTemplate}}/openapi/v1.json
+
+###
+# Promeniti rutu {{WebTemplate}}/Ispit/Metoda...
+GET {{WebTemplate}}/Ispit
+Accept: application/json
+Content-Type: application/json
+
+###
+@idKorisnika = 1
+@idKnjige = 1
+
+### 1. Dodaj korisnika
+POST {{WebTemplate}}/Korisnik/DodajKorisnika
+Content-Type: application/json
+
+{
+  "indetifikatorBib": "BIB-001",
+  "ime": "Marko",
+  "prezime": "Petrović",
+  "datumRodjenja": "2004-05-15T00:00:00Z",
+  "pol": "M",
+  "brojIznajmljenihKnjiga": 0
+}
+
+### 2. Dodaj knjigu
+POST {{WebTemplate}}/Knjiga/DodajKnjigu
+Content-Type: application/json
+
+{
+  "naslov": "Na Drini ćuprija",
+  "datumIzdavanja": "1945-03-01T00:00:00Z",
+  "autor": "Ivo Andrić",
+  "zanr": "Roman",
+  "brojDostupnih": 3
+}
+
+### 3. Iznajmi knjigu (redosled: idKorisnika / idKnjige)
+POST {{WebTemplate}}/Iznajmljivanje/IznajmiKnjigu/{{idKorisnika}}/{{idKnjige}}
+Content-Type: application/json
+
+{
+  "datumIznajmljivanja": "2026-12-27T12:00:00Z",
+  "rokVracanja": 14
+}
+
+### 4. Vrati knjigu (redosled: idKnjige / idKorisnika)
+PUT {{WebTemplate}}/Iznajmljivanje/VratiKnigu/{{idKnjige}}/{{idKorisnika}}
+
+@idAna = 2
+@idStefan = 3
+@idJelena = 4
+@idSeobe = 2
+@idAvlija = 3
+
+### 1. Korisnik koji ce kasniti sa 2 knjige (mora da se pojavi JEDNOM)
+POST {{WebTemplate}}/Korisnik/DodajKorisnika
+Content-Type: application/json
+
+{
+  "indetifikatorBib": "BIB-002",
+  "ime": "Ana",
+  "prezime": "Jovanović",
+  "datumRodjenja": "2003-08-12T00:00:00Z",
+  "pol": "Z",
+  "brojIznajmljenihKnjiga": 0
+}
+
+### 2. Korisnik koji NIJE zakasnio (ne sme da se pojavi)
+POST {{WebTemplate}}/Korisnik/DodajKorisnika
+Content-Type: application/json
+
+{
+  "indetifikatorBib": "BIB-003",
+  "ime": "Stefan",
+  "prezime": "Nikolić",
+  "datumRodjenja": "2002-11-04T00:00:00Z",
+  "pol": "M",
+  "brojIznajmljenihKnjiga": 0
+}
+
+### 3. Korisnik koji je kasnio, pa vratio knjigu (ne sme da se pojavi)
+POST {{WebTemplate}}/Korisnik/DodajKorisnika
+Content-Type: application/json
+
+{
+  "indetifikatorBib": "BIB-004",
+  "ime": "Jelena",
+  "prezime": "Ilić",
+  "datumRodjenja": "2005-02-20T00:00:00Z",
+  "pol": "Z",
+  "brojIznajmljenihKnjiga": 0
+}
+
+### 4. Knjiga 1
+POST {{WebTemplate}}/Knjiga/DodajKnjigu
+Content-Type: application/json
+
+{
+  "naslov": "Seobe",
+  "datumIzdavanja": "1929-01-01T00:00:00Z",
+  "autor": "Miloš Crnjanski",
+  "zanr": "Roman",
+  "brojDostupnih": 4
+}
+
+### 5. Knjiga 2
+POST {{WebTemplate}}/Knjiga/DodajKnjigu
+Content-Type: application/json
+
+{
+  "naslov": "Prokleta avlija",
+  "datumIzdavanja": "1954-01-01T00:00:00Z",
+  "autor": "Ivo Andrić",
+  "zanr": "Roman",
+  "brojDostupnih": 3
+}
+
+### 6. Ana iznajmljuje Seobe (rok istekao 17.12.2026.)
+POST {{WebTemplate}}/Iznajmljivanje/IznajmiKnjigu/{{idAna}}/{{idSeobe}}
+Content-Type: application/json
+
+{
+  "datumIznajmljivanja": "2026-12-10T12:00:00Z",
+  "rokVracanja": 7
+}
+
+### 7. Ana iznajmljuje Prokletu avliju (rok istekao 11.12.2026.)
+POST {{WebTemplate}}/Iznajmljivanje/IznajmiKnjigu/{{idAna}}/{{idAvlija}}
+Content-Type: application/json
+
+{
+  "datumIznajmljivanja": "2026-12-01T12:00:00Z",
+  "rokVracanja": 10
+}
+
+### 8. Stefan iznajmljuje Seobe (u roku - istice 08.01.2027.)
+POST {{WebTemplate}}/Iznajmljivanje/IznajmiKnjigu/{{idStefan}}/{{idSeobe}}
+Content-Type: application/json
+
+{
+  "datumIznajmljivanja": "2026-12-25T12:00:00Z",
+  "rokVracanja": 14
+}
+
+### 9. Jelena iznajmljuje Seobe (rok istekao 10.12.2026.)
+POST {{WebTemplate}}/Iznajmljivanje/IznajmiKnjigu/{{idJelena}}/{{idSeobe}}
+Content-Type: application/json
+
+{
+  "datumIznajmljivanja": "2026-12-05T12:00:00Z",
+  "rokVracanja": 5
+}
+
+### 10. Jelena vraca Seobe (pazi: obrnuti redosled - idKnjige pa idKorisnika)
+PUT {{WebTemplate}}/Iznajmljivanje/VratiKnigu/{{idSeobe}}/{{idJelena}}
+
+### 11. Test 4. funkcije (prilagodi rutu svom nazivu metode)
+GET {{WebTemplate}}/Iznajmljivanje/NadjiKorisnikeKojiNisuVratiliKnjiguNaVreme
+
+### 
+
+GET {{WebTemplate}}/Knjiga/TraziKnjige

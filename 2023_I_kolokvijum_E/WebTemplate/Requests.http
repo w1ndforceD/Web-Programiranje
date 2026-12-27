@@ -1,0 +1,46 @@
+@BaseUrl = https://localhost:7000
+
+### HTTP Metoda: POST, Kontroler: Iznajmljivanje, Metoda: IznajmiKnjigu, Parametri: idKorisnika, idKnjige
+@idKorisnika = 57
+@idKnjige = 69
+
+POST {{BaseUrl}}/Iznajmljivanje/IznajmiKnjigu/{{idKorisnika}}/{{idKnjige}}
+Content-Type: application/json
+
+{
+  "datumIznajmljivanja": "2026-12-27T22:41:46.3890674Z",
+  "rokVracanja": 4
+}
+
+### HTTP Metoda: PUT, Kontroler: Iznajmljivanje, Metoda: VratiKnigu, Parametri: idKnjige, idKorisnika
+@idKnjige2 = 85
+@idKorisnika2 = 40
+
+PUT {{BaseUrl}}/Iznajmljivanje/VratiKnigu/{{idKnjige2}}/{{idKorisnika2}}
+
+
+### HTTP Metoda: POST, Kontroler: Knjiga, Metoda: DodajKnjigu, Parametri: 
+POST {{BaseUrl}}/Knjiga/DodajKnjigu
+Content-Type: application/json
+
+{
+  "naslov": "Sample",
+  "datumIzdavanja": "2026-12-27T22:41:46.4031037Z",
+  "autor": "Sample",
+  "zanr": "Sample",
+  "brojDostupnih": 73
+}
+
+### HTTP Metoda: POST, Kontroler: Korisnik, Metoda: DodajKorisnika, Parametri: 
+POST {{BaseUrl}}/Korisnik/DodajKorisnika
+Content-Type: application/json
+
+{
+  "indetifikatorBib": "Sample",
+  "ime": "Sample",
+  "prezime": "Sample",
+  "datumRodjenja": "2026-12-27T22:41:46.4591708Z",
+  "pol": "Sample",
+  "brojIznajmljenihKnjiga": 86
+}
+
