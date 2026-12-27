@@ -1,0 +1,82 @@
+@BaseUrl = https://localhost:7000
+
+### HTTP Metoda: POST, Kontroler: Autor, Metoda: DodavanjeAutora, Parametri: 
+POST {{BaseUrl}}/Autor/DodavanjeAutora
+Content-Type: application/json
+
+{
+  "ime": "Sample",
+  "prezime": "Sample",
+  "datumRodjenja": "2026-12-27T00:47:49.3863361Z",
+  "pol": "Sample"
+}
+
+### HTTP Metoda: POST, Kontroler: IzdavackaKuca, Metoda: DodajIzdavackuKucu, Parametri: 
+POST {{BaseUrl}}/IzdavackaKuca/DodajIzdavackuKucu
+Content-Type: application/json
+
+{
+  "nazivKuce": "Sample",
+  "drzava": "Sample"
+}
+
+### HTTP Metoda: GET, Kontroler: IzdavackaKuca, Metoda: VratiPeriodOdPrveKnjigeDoPoslenje, Parametri: nazivKuce
+@nazivKuce = Sample
+
+GET {{BaseUrl}}/IzdavackaKuca/VratiPeriodOdPrveKnjigeDoPoslenje/{{nazivKuce}}
+
+
+### HTTP Metoda: POST, Kontroler: Knjiga, Metoda: DodavanjeKnjige, Parametri: idAutora
+@idAutora = 37
+
+POST {{BaseUrl}}/Knjiga/DodavanjeKnjige/{{idAutora}}
+Content-Type: application/json
+
+{
+  "naslov": "Sample",
+  "datumObjavljivanja": "2026-12-27T00:47:49.4602805Z",
+  "brojStranica": 64,
+  "zanr": "Sample",
+  "isbn": "Sample"
+}
+
+### HTTP Metoda: PUT, Kontroler: Knjiga, Metoda: IzmeniInformacijeOKnjizi, Parametri: idKnjige
+@idKnjige = 85
+
+PUT {{BaseUrl}}/Knjiga/IzmeniInformacijeOKnjizi/{{idKnjige}}
+Content-Type: application/json
+
+{
+  "naslov": "Sample",
+  "datumObjavljivanja": "2026-12-27T00:47:49.4606781Z",
+  "brojStranica": 46,
+  "zanr": "Sample",
+  "isbn": "Sample"
+}
+
+### HTTP Metoda: DELETE, Kontroler: Knjiga, Metoda: BrisanjeKnjige, Parametri: idKnjige
+@idKnjige2 = 82
+
+DELETE {{BaseUrl}}/Knjiga/BrisanjeKnjige/{{idKnjige2}}
+
+
+### HTTP Metoda: POST, Kontroler: Ugovor, Metoda: DodajUgovor, Parametri: idAutora, idKnjige, idIzdavackeKuce
+@idAutora2 = 53
+@idKnjige3 = 78
+@idIzdavackeKuce = 33
+
+POST {{BaseUrl}}/Ugovor/DodajUgovor/{{idAutora2}}/{{idKnjige3}}/{{idIzdavackeKuce}}
+Content-Type: application/json
+
+{
+  "datumPotpisivanje": "2026-12-27T00:47:49.4609805Z",
+  "brojUgovora": 88
+}
+
+### HTTP Metoda: GET, Kontroler: Ugovor, Metoda: KnjgeIzdateOdDo, Parametri: odDatuma, doDatuma
+@odDatuma = 2026-12-27T00:47:49.4610101Z
+@doDatuma = 2026-12-27T00:47:49.4610159Z
+
+GET {{BaseUrl}}/Ugovor/KnjgeIzdateOdDo/{{odDatuma}}/{{doDatuma}}
+
+
