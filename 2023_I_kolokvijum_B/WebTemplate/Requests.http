@@ -1,0 +1,57 @@
+@BaseUrl = https://localhost:7000
+
+### HTTP Metoda: POST, Kontroler: Fakultet, Metoda: DodajFakultet, Parametri: 
+POST {{BaseUrl}}/Fakultet/DodajFakultet
+Content-Type: application/json
+
+{
+  "naziv": "Sample",
+  "adresa": "Sample",
+  "brojTelefona": "Sample",
+  "email": "Sample"
+}
+
+### HTTP Metoda: POST, Kontroler: Student, Metoda: DodajStudenta, Parametri: 
+POST {{BaseUrl}}/Student/DodajStudenta
+Content-Type: application/json
+
+{
+  "brojIneksa": 84,
+  "ime": "Sample",
+  "prezime": "Sample",
+  "godinaRodjenja": 82,
+  "predhodnoZavrsenaSkola": "Sample"
+}
+
+### HTTP Metoda: PUT, Kontroler: Student, Metoda: IzmeniStudenta, Parametri: idStudenta, ime, prezime, godinaRodjenja, predhodnaSkola, idUpisa
+@idStudenta = 95
+@ime = Sample
+@prezime = Sample
+@godinaRodjenja = 64
+@predhodnaSkola = Sample
+@idUpisa = 17
+
+PUT {{BaseUrl}}/Student/IzmeniStudenta/{{idStudenta}}/{{ime}}/{{prezime}}/{{godinaRodjenja}}/{{predhodnaSkola}}/{{idUpisa}}
+
+
+### HTTP Metoda: POST, Kontroler: Upis, Metoda: DodajUpis, Parametri: idStudenta, idFakulteta
+@idStudenta2 = 69
+@idFakulteta = 31
+
+POST {{BaseUrl}}/Upis/DodajUpis/{{idStudenta2}}/{{idFakulteta}}
+Content-Type: application/json
+
+{
+  "naziv": "Sample",
+  "datumUpisivanja": "2026-12-27T14:28:27.2782196Z",
+  "espBkadaJeUpsao": 2
+}
+
+### HTTP Metoda: GET, Kontroler: Upis, Metoda: PronadjiStudenteKojiSuUpisaliSmerOdDo, Parametri: imeSmera, odDatuma, doDatuma
+@imeSmera = Sample
+@odDatuma = 2026-12-27T14:28:27.2783828Z
+@doDatuma = 2026-12-27T14:28:27.2783873Z
+
+GET {{BaseUrl}}/Upis/PronadjiStudenteKojiSuUpisaliSmerOdDo/{{imeSmera}}/{{odDatuma}}/{{doDatuma}}
+
+

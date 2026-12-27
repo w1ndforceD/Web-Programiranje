@@ -1,0 +1,81 @@
+@WebTemplate = https://localhost:7000
+
+# Opis servisa
+GET {{WebTemplate}}/openapi/v1.json
+
+###
+# Promeniti rutu {{WebTemplate}}/Ispit/Metoda...
+GET {{WebTemplate}}/Ispit
+Accept: application/json
+Content-Type: application/json
+
+### dodavanje Elektronskog
+
+POST {{WebTemplate}}/Fakultet/DodajFakultet
+Content-Type: application/json
+
+{
+  "naziv": "Elektronski fakultet",
+  "adresa": "Aleksandra medvedeva",
+  "brojTelefona": "+3816457896411",
+  "email": "elfak@gmai.com"
+}
+
+### dodavanje prvog studenta
+POST {{WebTemplate}}/Student/DodajStudenta
+Content-Type: application/json
+
+{
+  "brojIneksa": 40,
+  "ime": "Petar",
+  "prezime": "Petrovic",
+  "godinaRodjenja": 1990,
+  "predhodnoZavrsenaSkola": "Gimnazija"
+}
+
+### dodavanje drugog studenta
+POST {{WebTemplate}}/Student/DodajStudenta
+Content-Type: application/json
+
+{
+  "brojIneksa": 56,
+  "ime": "Djordje",
+  "prezime": "Djordjevic",
+  "godinaRodjenja": 2005,
+  "predhodnoZavrsenaSkola": "Tehnicka"
+}
+
+### upisivanje prvog studenta
+POST {{WebTemplate}}/Upis/DodajUpis/1/1
+Content-Type: application/json
+
+{
+  "naziv": "RII",
+  "datumUpisivanja": "2015-12-27T13:43:33.8318729Z",
+  "espBkadaJeUpsao": 60
+}
+
+### upisivanje drugog studenta
+POST {{WebTemplate}}/Upis/DodajUpis/2/1
+Content-Type: application/json
+
+{
+  "naziv": "RII",
+  "datumUpisivanja": "2024-12-27T13:43:33.8318729Z",
+  "espBkadaJeUpsao": 48
+}
+
+### izmena drugog studenta
+PUT {{WebTemplate}}/Student/IzmeniStudenta/2/Djordje/Djordjevic/2005/Gimnazija/1
+
+
+### HTTP Metoda: GET, Kontroler: Upis, Metoda: PronadjiStudenteKojiSuUpisaliSmerOdDo, Parametri: imeSmera, odDatuma, doDatuma
+@imeSmera = RII
+@odDatuma = 2010-12-27T14:28:27.2783828Z
+@doDatuma = 2016-12-27T14:28:27.2783873Z
+
+GET {{WebTemplate}}/Upis/PronadjiStudenteKojiSuUpisaliSmerOdDo/{{imeSmera}}/{{odDatuma}}/{{doDatuma}}
+
+### prosek RII Espb
+
+GET {{WebTemplate}}/Upis/ProsekESPBPriUpisuUSmer/RII
